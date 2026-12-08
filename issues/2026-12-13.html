@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Issue #20: The Great Sorting, AI Unit Economics, the Org Chart That Hasn't Moved</title>
+  <meta name="description" content="Software has split into two tiers: fast growers trade at 9.2x forward revenue, slow ones at 2.7x. Boards now want AI unit economics, and one agent workflow ran 15x over budget. Plus an Org briefing: 70% of employees use AI daily, and the org chart hasn't moved.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .source-list { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-border); }
+    .source-list strong { color: var(--color-text); }
+    .source-list a { margin-right: 0.5rem; }
+
+    .strategic-read { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent); border-radius: 6px; padding: 0.75rem 1.1rem; margin: 0.75rem 0 0; font-size: 0.92rem; }
+    .strategic-read strong { color: var(--color-accent); }
+
+    .tldr-block { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent-org); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tldr-block p { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .tldr-block p:last-child { margin-bottom: 0; }
+
+    /* Stat cards + chart figure */
+    .stat-fig { margin: 1.75rem 0 0.5rem; }
+    .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--color-text-muted); font-weight: 600; }
+    .stat-card .val { font-size: 1.9rem; font-weight: 800; color: var(--color-text); line-height: 1.1; margin: 2px 0; }
+    .stat-card .sub { font-size: 0.72rem; color: var(--color-text-muted); }
+    .stat-chart { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; padding: 8px; }
+    .stat-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 600px) { .stat-cards { grid-template-columns: 1fr; } .stat-card .val { font-size: 1.6rem; } }
+
+
+    .plain-list { margin: 0.25rem 0 1rem 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--color-text); }
+    .plain-list li { margin-bottom: 0.45rem; }
+
+    .clip-fig { margin: 1.25rem 0 1rem; }
+    .clip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .clip-grid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-alt); }
+    .clip-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+    @media (max-width: 600px) { .clip-grid { grid-template-columns: 1fr; } }
+
+    .cmp-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .cmp-table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.5; }
+    .cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-border); }
+    .cmp-table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); border-bottom: 2px solid var(--color-border); }
+    .cmp-table thead th:last-child { color: var(--color-accent-org); }
+    .cmp-table tbody td:first-child { font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+
+    .org-article ol { margin: 0 0 1rem 1.25rem; line-height: 1.8; }
+    .org-article ol li { margin-bottom: 0.6rem; }
+  </style>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://purplepai.com/insights/issues/2026-12-13.html">
+  <meta property="og:site_name" content="AI &amp; Org, Curated">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://purplepai.com/insights/issues/2026-12-13.html">
+  <meta property="og:title" content="Issue #20: The Great Sorting, AI Unit Economics, the Org Chart That Hasn't Moved">
+  <meta property="og:description" content="Software has split into two tiers: fast growers trade at 9.2x forward revenue, slow ones at 2.7x. Boards now want AI unit economics, and one agent workflow ran 15x over budget. Plus an Org briefing: 70% of employees use AI daily, and the org chart hasn't moved.">
+  <meta property="og:image" content="https://purplepai.com/insights/images/og-insights.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Will Zheng">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Issue #20: The Great Sorting, Boards Want AI Unit Economics, and an Org Briefing: 70% of Employees Use AI…","description":"Software has split into two tiers: fast growers trade at 9.2x forward revenue, slow ones at 2.7x. Boards now want AI unit economics, and one agent workflow ran 15x over budget. Plus an Org briefing: 70% of employees use AI daily, and the org chart hasn't moved.","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","@id":"https://purplepai.com/about/#will-zheng","name":"Will Zheng","url":"https://purplepai.com/about/","sameAs":["https://www.linkedin.com/in/weihuazheng/"]},"publisher":{"@type":"Organization","@id":"https://purplepai.com/#organization","name":"PurplePAI","url":"https://purplepai.com/","logo":{"@type":"ImageObject","url":"https://purplepai.com/apple-touch-icon.png"}},"image":"https://purplepai.com/insights/images/og-insights.png","mainEntityOfPage":"https://purplepai.com/insights/issues/2026-12-13.html","isPartOf":{"@type":"Blog","@id":"https://purplepai.com/insights/#blog","name":"AI & Org, Curated","url":"https://purplepai.com/insights/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://purplepai.com/insights/"},{"@type":"ListItem","position":2,"name":"Issue #20","item":"https://purplepai.com/insights/issues/2026-12-13.html"}]}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="../index.html">Issues</a>
+        <a href="../about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Issue Header -->
+    <div class="issue-header">
+      <div class="issue-meta">
+        <span class="issue-number">Issue #20</span>
+        <span>December 13, 2026</span>
+      </div>
+      <h1>The Great Sorting, Boards Want AI Unit Economics, and an Org Briefing: 70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</h1>
+    </div>
+
+    <!-- Editorial -->
+    <section class="editorial">
+      <h2>Editor's Take</h2>
+      <p>Issues #18 and #19 were about a few companies at the top of the AI stack. This one steps back to the thousands building on top of it. ICONIQ, a growth investor with one of the larger private software datasets, published three reports this year that read as one story: software has split into two tiers, AI products have started to pay, and the org chart has not moved with either.</p>
+      <p>I read them in sequence. The sorting is the outcome, unit economics is the mechanism, and the unchanged org chart is the risk. One caveat covers all three: ICONIQ is an investor writing partly about its own portfolio, and its fastest-growing group is defined by its growth. I flag where that matters.</p>
+      <p>This is the first of a short run of issues built on ICONIQ's 2026 research. Next: roles, hiring, and the missing apprentice.</p>
+    </section>
+
+    <!-- Curated Links -->
+    <section class="curated-links">
+      <h2>This Week's Stories</h2>
+
+      <!-- 1. The Great Sorting -->
+      <article class="link-item" id="the-great-sorting-software-has-split-into-two-tiers" data-topic="ai-news">
+        <div class="link-item-header">
+          <h3>The Great Sorting: Software Has Split Into Two Tiers</h3>
+          <span class="source-badge">ICONIQ</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>The market is pricing two kinds of software company.</strong> ICONIQ's 2026 State of Scaling report finds the public software index down 3% over the past year, the worst of any sector. Inside it, forward revenue multiples for companies growing 20% or more rebounded from 6.9x in Q1 to 9.2x in Q2 2026, while companies growing under 20% slid to 2.7x. A dollar of revenue at a fast grower is now valued at about 3.4 times a dollar at a slow one (my arithmetic).</p>
+        <p class="link-summary"><strong>In private markets, ICONIQ calls the winners "Pacesetters".</strong> They go from $1M to $100M ARR in two to four years, under half the time incumbents took. More than 70% of their gross new revenue comes from new customers, against about 54% for other companies under $100M. Median net retention runs 120% to 130%, against 99% to 102% for everyone else. The growth is expensive: free cash flow is deeply negative and early-stage spend runs about 2.3 times peers. At scale it pays back, with a median burn multiple of 0.8x against 1.4x.</p>
+
+        <figure class="stat-fig">
+          <div class="stat-cards">
+            <div class="stat-card"><div class="lbl">Forward revenue multiple</div><div class="val">9.2x vs 2.7x</div><div class="sub">public software, 20%+ growth vs under 20%, Q2 2026</div></div>
+            <div class="stat-card"><div class="lbl">$1M to $100M ARR</div><div class="val">2 to 4 yrs</div><div class="sub">Pacesetters; under half the incumbent time</div></div>
+            <div class="stat-card"><div class="lbl">Burn multiple at $100M+</div><div class="val">0.8x vs 1.4x</div><div class="sub">Pacesetters vs other companies</div></div>
+          </div>
+          <figcaption class="stat-cap">All figures from ICONIQ's 2026 State of Scaling report (September 2026). The 3.4x ratio in the text is computed here.</figcaption>
+        </figure>
+
+        <p class="link-summary"><em>My brief comment:</em> the tell is that ICONIQ retired its own benchmark. Its Enterprise Five scorecard measured companies against the market median; the new Pacesetter Index measures them against the top quartile of AI-forward growers, and adds three metrics: gross retention, gross margin, and burn multiple. When the firm that publishes the median says the median is no longer the bar, boards will follow.</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> put the three new metrics in your next board pack. Gross retention matters most, because proofs of concept are now the default way in and switching has never been cheaper: net retention can look healthy while the base underneath it churns. Then say out loud which tier you are in. A company growing 15% is not a slow Pacesetter; it is valued on a different curve, and the plan should admit it. <em>The counterargument:</em> Pacesetters are selected for top-quartile growth, so "Pacesetters grow faster" is partly true by definition, and the named outliers (Anthropic, OpenAI, ElevenLabs, Glean, Legora, Sierra) are a survivor list that includes ICONIQ's own holdings.</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://www.iconiq.com/growth/reports/2026-state-of-scaling" target="_blank" rel="noopener">ICONIQ: 2026 State of Scaling</a> &middot;
+          <a href="https://www.iconiq.com/growth/insights/the-iconiq-pacesetter-index" target="_blank" rel="noopener">ICONIQ: The Pacesetter Index</a>
+        </div>
+      </article>
+
+      <!-- 2. AI unit economics -->
+      <article class="link-item" id="boards-want-ai-unit-economics-not-an-ai-strategy" data-topic="ai-news">
+        <div class="link-item-header">
+          <h3>Boards Stopped Asking for an AI Strategy. They Want AI Unit Economics.</h3>
+          <span class="source-badge">ICONIQ</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>AI products are becoming most of the revenue.</strong> ICONIQ's 2026 State of AI report surveyed 300+ executives at companies building AI products. AI products made up 32% of their revenue in 2025, a projected 42% this year, and about 53% in 2027. Gross margin on those products rises from 45% to a projected 53% and then 59%. Two-thirds report better per-query unit economics, helped by model routing: companies now run 3.3 models on average, and Anthropic's adoption among them rose from 51% to 81% in six months.</p>
+        <p class="link-summary"><strong>Pricing is moving to usage.</strong> In six months, consumption-based pricing went from 35% to 42% of companies and outcome-based from 18% to 23%. On the cost side, internal AI spend goes from 11% of revenue in 2025 to a projected 16% this year. One builder watched an agent workflow budgeted at ten cents a run drift past $1.50 as the agents retried and corrected themselves, a 15x overrun (my arithmetic). Agents are the weak spot generally: productivity gains sit below 30% at every revenue band, and almost half of companies say a person still has to step in on at least 30% of agent tasks.</p>
+
+        <p class="link-summary"><em>My brief comment:</em> the 15x number is the one to remember. Seat software got cheaper per user as it scaled. Agent costs scale with retries, and retries scale with how messy the workflow is. A cost model built on user counts will miss.</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> give every agent pipeline a cost per run, a ceiling, and an alert when it is breached. Charge AI usage back to the cost centers that run it instead of tracking token counts, which ICONIQ's respondents say distort behavior; keep cycle time and throughput as the measures of whether it worked. If you sell AI, expect the pricing conversation to move to usage, and decide before your customers ask what a "run" costs them. <em>The counterargument:</em> the 2026 and 2027 revenue and margin figures are the builders' own projections, from companies with every reason to be optimistic.</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://www.iconiq.com/growth/reports/state-of-ai-2026" target="_blank" rel="noopener">ICONIQ: 2026 State of AI, The Builder's Economy</a> &middot;
+          <a href="https://www.iconiq.com/growth/reports/2026-state-of-ai-bi-annual-snapshot" target="_blank" rel="noopener">ICONIQ: State of AI bi-annual snapshot (January)</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- ORG DESIGN & CHANGES, CURATED    -->
+    <!-- ================================ -->
+
+    <div class="section-divider" style="margin-top:2.5rem;">
+      <span class="section-label org">Org Design &amp; Changes, Curated</span>
+    </div>
+
+    <section id="ai-adoption-has-outrun-org-design" data-topic="workplace-trends" class="org-editorial">
+      <h2>This Week's Briefing</h2>
+      <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; color: var(--color-accent-org); margin-bottom: 0.6rem;">70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</h3>
+      <p style="font-style: italic; color: var(--color-text-muted); margin-bottom: 1rem;">Adoption is close to universal at the companies ICONIQ tracks. The structure around it has barely moved, and where it has, it is flatter.</p>
+    </section>
+
+    <section class="org-article">
+
+      <h3>TL;DR</h3>
+      <div class="tldr-block">
+        <p><strong>Adoption is done.</strong> Across ICONIQ portfolio companies, more than 70% of employees use AI tools daily, and 97% to 99% have access.</p>
+        <p><strong>Structure is not.</strong> The functional headcount mix "remains relatively stable." AI is helping people do more inside existing roles before it changes how companies allocate people.</p>
+        <p><strong>Where structure moved, it flattened.</strong> Of companies earning most of their revenue from AI, 72% run four or fewer management layers between the CEO and the most junior employee, against 56% of peers.</p>
+      </div>
+
+      <h3>Access is not depth</h3>
+      <p>ICONIQ's AI Adoption Index, built on 38 portfolio companies, shows where the gap sits. In R&amp;D, 86% use AI daily and nearly half are power users (50%+ productivity gains); some companies have cut R&amp;D headcount 15% to 25% as a result. In GTM and G&amp;A, daily use is similar at 70% to 74%, but only about 30% are power users. The tools are everywhere. The redesigned work is concentrated in engineering.</p>
+      <p>Headcount plans are starting to reflect it. In the State of AI survey, 78% of companies are rethinking workforce planning: 45% expect a different mix of roles and 33% expect smaller teams. R&amp;D, sales, and product are growing; customer support and G&amp;A are contracting. The exception is the fastest growers: companies growing 100%+ a year pushed median headcount growth to 146%, because demand outran any productivity gain.</p>
+
+      <h3>Org built for scale, org built for leverage</h3>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+        <thead>
+          <tr><th></th><th>Org built for scale</th><th>Org built for leverage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>When a role opens</td><td>Backfill the same job</td><td>"AI-first backfill": first ask whether the work can be redesigned</td></tr>
+          <tr><td>Manager span</td><td>Set by headcount ratios</td><td>10+ direct reports where admin work has come off</td></tr>
+          <tr><td>Layers</td><td>Added as the company grows</td><td>Four or fewer, held deliberately</td></tr>
+          <tr><td>AI reported to the board as</td><td>Seats and access</td><td>Power-user share and output by function</td></tr>
+          <tr><td>Functional mix</td><td>Drifts with attrition</td><td>Decided: support and G&amp;A shrink on purpose, with a redeployment path</td></tr>
+        </tbody>
+        </table>
+      </div>
+
+      <h3>The org design that follows</h3>
+      <ol>
+        <li><strong>Report depth, not access.</strong> Track the power-user share by function every quarter. ICONIQ's index template is a reasonable start; the point is the trend, not precision.</li>
+        <li><strong>Adopt an AI-first backfill rule.</strong> Every open role triggers a short review of whether the work should be redesigned first. It is the cheapest structural change available, because it uses attrition instead of layoffs.</li>
+        <li><strong>Widen spans only behind redesigned work.</strong> Issue #18's <a href="2026-11-16.html">flattened-middle briefing</a> showed what happens when the layer is cut first: the managers who would do the redesign absorb the load instead.</li>
+        <li><strong>Decide the functional mix.</strong> If support and G&amp;A are shrinking anyway, choose where and plan the moves. Issue #19's <a href="2026-11-25.html">hiring briefing</a> found the junior rung goes first by default.</li>
+      </ol>
+
+      <div class="callout">
+        The strongest counterargument: the lag is healthy. Restructuring before the workflows are rebuilt breaks things, and the flattest AI-native companies are young and small, so their layer counts partly reflect size. Both are fair. They argue for redesigning one workflow at a time and letting structure follow. They do not argue for leaving the org chart as it is while 70% of the company works differently.
+      </div>
+
+      <div class="source-list">
+        <strong>Sources:</strong>
+        <a href="https://www.iconiq.com/growth/reports/2026-state-of-scaling" target="_blank" rel="noopener">ICONIQ: 2026 State of Scaling</a> &middot;
+        <a href="https://www.iconiq.com/growth/reports/state-of-ai-2026" target="_blank" rel="noopener">ICONIQ: 2026 State of AI</a> &middot;
+        <a href="https://www.iconiq.com/growth/reports/iconiq-ai-adoption-index" target="_blank" rel="noopener">ICONIQ: AI Adoption Index</a>
+      </div>
+
+    </section>
+
+    <!-- seo:toc:start -->
+    <section class="issue-articles">
+      <h2>Standalone articles from this issue</h2>
+      <ul>
+        <li><a href="../articles/the-great-sorting-software-has-split-into-two-tiers.html">The Great Sorting: Software Has Split Into Two Tiers</a></li>
+        <li><a href="../articles/boards-want-ai-unit-economics-not-an-ai-strategy.html">Boards Stopped Asking for an AI Strategy. They Want AI Unit Economics.</a></li>
+        <li><a href="../articles/ai-adoption-has-outrun-org-design.html">70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</a></li>
+      </ul>
+      <p>Written by <a href="/about/" rel="author">Will Zheng</a>.</p>
+    </section>
+    <!-- seo:toc:end -->
+
+    <!-- Issue Navigation -->
+    <nav class="issue-nav">
+      <a href="2026-12-08.html">&larr; Previous Issue</a>
+      <span></span>
+    </nav>
+
+
+    <!-- Subscribe -->
+    <section class="subscribe compact" id="subscribe">
+      <h2>Get the newsletter in your inbox</h2>
+      <p>A weekly, curated digest on AI and organizational design.</p>
+      <script src="https://js-na2.hsforms.net/forms/embed/246682802.js" defer></script>
+      <div class="hs-form-frame" data-region="na2" data-form-id="a72df4d3-02e5-4eac-b39b-ca549bb96a85" data-portal-id="246682802"></div>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="../privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+

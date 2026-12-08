@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://purplepai.com/insights/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://purplepai.com/insights/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://purplepai.com/insights/about.html</loc></url>
-  <url><loc>https://purplepai.com/insights/topics/ai-news.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://purplepai.com/insights/topics/change-management.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://purplepai.com/insights/topics/workplace-trends.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://purplepai.com/insights/topics/misc-tools.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://purplepai.com/insights/topics/ai-news.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/topics/change-management.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/topics/workplace-trends.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/topics/misc-tools.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/issues/2026-12-13.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://purplepai.com/insights/issues/2026-12-08.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://purplepai.com/insights/issues/2026-11-25.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://purplepai.com/insights/issues/2026-11-16.html</loc><lastmod>2026-11-16</lastmod></url>
@@ -29,6 +30,9 @@
   <url><loc>https://purplepai.com/insights/issues/2026-03-11.html</loc><lastmod>2026-03-11</lastmod></url>
   <url><loc>https://purplepai.com/insights/issues/2026-03-07.html</loc><lastmod>2026-03-07</lastmod></url>
   <url><loc>https://purplepai.com/insights/issues/2026-03-01.html</loc><lastmod>2026-03-01</lastmod></url>
+  <url><loc>https://purplepai.com/insights/articles/the-great-sorting-software-has-split-into-two-tiers.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/articles/boards-want-ai-unit-economics-not-an-ai-strategy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://purplepai.com/insights/articles/ai-adoption-has-outrun-org-design.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://purplepai.com/insights/articles/management-operating-system-before-ai.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://purplepai.com/insights/articles/nvidias-eleven-days-a-record-quarter-and-a-ceo-reversal.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://purplepai.com/insights/articles/anthropic-prices-the-largest-ipo-on-record-then-trades-below-it.html</loc><lastmod>2026-11-25</lastmod></url>
