@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 16 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Special Issue #004: Get Comfortable with the Uncomfortable: Why a Management Operating System Comes Before AI</title>
+      <link>https://purplepai.com/insights/issues/2026-12-08.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-08.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>AI transformation is a change management project first. A management operating system (EOS, Scaling Up, Pinnacle) is its prerequisite, or at least has to run in tandem, because both depend on leaders who can tell each other the truth.</description>
+    </item>
     <item>
       <title>Issue #19: Nvidia's Eleven Days, Anthropic Below Its IPO Price, Banks Shut the Door on Agents, and Two Org Briefings: AI Is Cutting Hiring Before Jobs, and the Fractional CMO Rebuilt</title>
       <link>https://purplepai.com/insights/issues/2026-11-25.html</link>
