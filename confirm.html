@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Confirm your subscription — AI & Org, Curated</title>
+    <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="index.html">Issues</a>
+        <a href="about.html">About</a>
+        <a href="about.html#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="subscribe confirm-box" id="confirm">
+      <h2 id="confirm-title">Confirm your subscription</h2>
+      <p id="confirm-text">Click below to start receiving AI &amp; Org, Curated, the weekly digest on AI and organizational design.</p>
+      <button type="button" class="confirm-btn" id="confirm-btn">Confirm subscription</button>
+      <p class="subscribe-msg" id="confirm-msg" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var token = new URLSearchParams(location.search).get('token');
+    var btn = document.getElementById('confirm-btn');
+    var msg = document.getElementById('confirm-msg');
+    var title = document.getElementById('confirm-title');
+    var text = document.getElementById('confirm-text');
+    var endpoint = location.pathname.indexOf('/insights') === 0 ? '/insights/api/confirm' : '/api/confirm';
+    // Drop the token from the address bar and history once read.
+    if (token) history.replaceState(null, '', location.pathname);
+
+    function show(t, kind) { msg.textContent = t; msg.className = 'subscribe-msg ' + (kind || ''); }
+
+    if (!token) {
+      btn.hidden = true;
+      text.innerHTML = 'This page needs the link from your confirmation email. To subscribe, <a href="index.html#subscribe">sign up here</a>.';
+      return;
+    }
+
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      show('Confirming…');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            btn.hidden = true;
+            title.textContent = "You're subscribed";
+            text.innerHTML = 'Thanks for confirming. The next issue will land in your inbox. Meanwhile, <a href="index.html">browse past issues</a>.';
+            show('');
+          } else {
+            show(res.d.error || 'Something went wrong. Please try again.', 'err');
+            btn.disabled = false;
+          }
+        })
+        .catch(function () { show('Network error. Please try again.', 'err'); btn.disabled = false; });
+    });
+  })();
+  </script>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

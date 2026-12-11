@@ -82,7 +82,7 @@
         .then(function (res) {
           if (res.ok) {
             form.reset();
-            show("You're subscribed. Watch your inbox for the next issue.", 'ok');
+            show('Almost done: check your inbox and click the link to confirm your subscription.', 'ok');
           } else {
             show(res.d.error || 'Something went wrong. Please try again.', 'err');
           }
