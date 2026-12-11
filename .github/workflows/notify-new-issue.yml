@@ -1,0 +1,45 @@
+# Emails subscribers about each newly published issue, one day after it lands on master.
+# Only issues/YYYY-MM-DD.html files ADDED in the push count; edits never re-send.
+# Put [skip notify] in the commit message (or merge commit / PR title) to skip.
+# Cancel a scheduled send in Resend → Broadcasts before it goes out.
+name: Notify subscribers of new issue
+
+on:
+  push:
+    branches: [master]
+    paths: ['issues/*.html']
+
+concurrency:
+  group: notify-new-issue
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: ${{ !contains(github.event.head_commit.message, '[skip notify]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Find newly added issues
+        id: added
+        run: |
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            echo "files=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          files=$(git diff --diff-filter=A --name-only "$before" "${{ github.sha }}" -- 'issues/2*.html' | tr '\n' ' ')
+          echo "Added: ${files:-none}"
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Schedule Resend broadcast
+        if: ${{ steps.added.outputs.files != '' }}
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+        run: node scripts/notify-new-issue.js ${{ steps.added.outputs.files }}

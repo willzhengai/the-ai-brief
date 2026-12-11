@@ -36,6 +36,17 @@ To publish a new issue:
    git add -A && git commit -m "Publish Issue #N" && git push
    ```
 
+## Subscriber emails
+
+Sign-up is double opt-in via Resend (`api/subscribe.js` sends a confirmation link, `confirm.html` + `api/confirm.js` add the contact to the Newsletter segment).
+
+When a push to `master` **adds** a new `issues/YYYY-MM-DD.html`, `.github/workflows/notify-new-issue.yml` runs `scripts/notify-new-issue.js`, which schedules a Resend Broadcast to the Newsletter segment **1 day later** (headline, card summary, standalone articles, link to the issue). Edits to existing issues never re-send, and each broadcast is named `issue-YYYY-MM-DD` so an issue is only emailed once.
+
+- Skip the email: put `[skip notify]` in the commit message (or PR title for squash merges).
+- Cancel or edit a scheduled email: Resend → Broadcasts, before it sends.
+- Preview locally: `DRY_RUN=1 node scripts/notify-new-issue.js issues/YYYY-MM-DD.html`
+- Needs GitHub repo secrets `RESEND_API_KEY` and `RESEND_SEGMENT_ID`.
+
 ## Browse by Topic
 
 Besides the by-date issue list, Insights has four topic views generated from the issues themselves: `topics/ai-news.html`, `topics/change-management.html`, `topics/workplace-trends.html`, `topics/misc-tools.html`.
