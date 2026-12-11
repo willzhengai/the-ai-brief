@@ -46,3 +46,49 @@
     });
   });
 })();
+
+// ===== Newsletter signup (Resend via /api/subscribe) =====
+(function () {
+  // On purplepai.com this site is proxied under /insights/; elsewhere it sits at the root.
+  var endpoint = location.pathname.indexOf('/insights') === 0 ? '/insights/api/subscribe' : '/api/subscribe';
+
+  document.querySelectorAll('form[data-subscribe]').forEach(function (form) {
+    var msg = form.parentNode.querySelector('.subscribe-msg');
+    var button = form.querySelector('button');
+    var input = form.querySelector('input[type="email"]');
+
+    function show(text, kind) {
+      if (!msg) return;
+      msg.textContent = text;
+      msg.className = 'subscribe-msg ' + kind;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        show('Please enter a valid email address.', 'err');
+        input.focus();
+        return;
+      }
+      button.disabled = true;
+      show('Subscribing…', '');
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, company: form.company ? form.company.value : '' })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            show("You're subscribed. Watch your inbox for the next issue.", 'ok');
+          } else {
+            show(res.d.error || 'Something went wrong. Please try again.', 'err');
+          }
+        })
+        .catch(function () { show('Network error. Please try again.', 'err'); })
+        .then(function () { button.disabled = false; });
+    });
+  });
+})();

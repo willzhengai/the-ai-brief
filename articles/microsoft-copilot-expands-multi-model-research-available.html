@@ -85,8 +85,12 @@
     <section class="subscribe compact" id="subscribe">
       <h2>Get the newsletter in your inbox</h2>
       <p>A weekly, curated digest on AI and organizational design.</p>
-      <script src="https://js-na2.hsforms.net/forms/embed/246682802.js" defer></script>
-      <div class="hs-form-frame" data-region="na2" data-form-id="a72df4d3-02e5-4eac-b39b-ca549bb96a85" data-portal-id="246682802"></div>
+      <form class="subscribe-form" data-subscribe novalidate>
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="company" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="subscribe-msg" role="status" aria-live="polite"></p>
     </section>
 
   </main>
