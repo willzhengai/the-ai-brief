@@ -72,10 +72,16 @@
         The topic pages (topics/*.html) are rebuilt from these tags on every deploy.
         Title = first <h3>/<h4> inside the piece; summary = first <p> after it.
         Override either with data-title="..." / data-summary="...".
+
+        ROLE & THEME TAGS: add data-tags="..." (space-separated, one or more) to each piece:
+          roles:   ceo  chro  cfo  cto  cmo  legal-risk
+          themes:  future-of-work  org-design  tools-hacks  agents  ai-economics  financial-services
+        The tag pages (tags/*.html), the side rail counts and the issue's tag chips are rebuilt
+        from these on every deploy. The list lives in scripts/issues.js (TAGS).
       -->
 
       <!-- Link Item 1 -->
-      <article class="link-item" id="LINK_SLUG" data-topic="TOPIC">
+      <article class="link-item" id="LINK_SLUG" data-topic="TOPIC" data-tags="TAGS">
         <div class="link-item-header">
           <h3><a href="LINK_URL" target="_blank" rel="noopener">LINK_TITLE</a></h3>
           <span class="source-badge">SOURCE_NAME</span>
@@ -85,7 +91,7 @@
       </article>
 
       <!-- Link Item 2 -->
-      <article class="link-item" id="LINK_SLUG" data-topic="TOPIC">
+      <article class="link-item" id="LINK_SLUG" data-topic="TOPIC" data-tags="TAGS">
         <div class="link-item-header">
           <h3><a href="LINK_URL" target="_blank" rel="noopener">LINK_TITLE</a></h3>
           <span class="source-badge">SOURCE_NAME</span>

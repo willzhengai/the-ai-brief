@@ -51,22 +51,84 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container page-layout">
+
+      <!-- nav:rail:start -->
+      <div class="browse-bar">
+        <button type="button" class="browse-toggle" aria-controls="browse-rail" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          Browse
+        </button>
+        <nav class="browse-chips" aria-label="Quick browse">
+          <a href="index.html" class="browse-chip all active" aria-current="page">All</a>
+          <a href="topics/ai-news.html" class="browse-chip section">AI News</a>
+          <a href="topics/change-management.html" class="browse-chip section">AI Change Management</a>
+          <a href="topics/workplace-trends.html" class="browse-chip section">Workplace Trends</a>
+          <a href="topics/misc-tools.html" class="browse-chip section">Misc. &amp; Tools</a>
+          <a href="tags/ceo.html" class="browse-chip role">CEO &amp; Board</a>
+          <a href="tags/chro.html" class="browse-chip role">CHRO</a>
+          <a href="tags/cfo.html" class="browse-chip role">CFO</a>
+          <a href="tags/cto.html" class="browse-chip role">CTO / CIO</a>
+          <a href="tags/cmo.html" class="browse-chip role">CMO</a>
+          <a href="tags/legal-risk.html" class="browse-chip role">Legal &amp; Risk</a>
+          <a href="tags/future-of-work.html" class="browse-chip theme">AI &amp; Future of Work</a>
+          <a href="tags/org-design.html" class="browse-chip theme">Org Design</a>
+          <a href="tags/tools-hacks.html" class="browse-chip theme">AI Tools &amp; Hacks</a>
+          <a href="tags/agents.html" class="browse-chip theme">Agents</a>
+          <a href="tags/ai-economics.html" class="browse-chip theme">AI Economics</a>
+          <a href="tags/financial-services.html" class="browse-chip theme">Financial Services</a>
+        </nav>
+      </div>
+      <aside class="browse-rail" id="browse-rail" aria-label="Browse insights">
+        <div class="rail-head">
+          <span>Browse</span>
+          <button type="button" class="rail-close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="rail-group">
+          <p class="rail-label">Browse</p>
+          <ul>
+            <li><a href="index.html" class="rail-link active" aria-current="page"><span class="rail-dot dot-all"></span><span class="rail-text">All issues</span><span class="rail-count">24</span></a></li>
+            <li><a href="topics/ai-news.html" class="rail-link"><span class="rail-dot dot-ai-news"></span><span class="rail-text">AI News</span><span class="rail-count">49</span></a></li>
+            <li><a href="topics/change-management.html" class="rail-link"><span class="rail-dot dot-change-management"></span><span class="rail-text">AI Change Management</span><span class="rail-count">20</span></a></li>
+            <li><a href="topics/workplace-trends.html" class="rail-link"><span class="rail-dot dot-workplace-trends"></span><span class="rail-text">Workplace Trends</span><span class="rail-count">17</span></a></li>
+            <li><a href="topics/misc-tools.html" class="rail-link"><span class="rail-dot dot-misc-tools"></span><span class="rail-text">Misc. &amp; Tools</span><span class="rail-count">11</span></a></li>
+          </ul>
+        </div>
+        <div class="rail-group">
+          <p class="rail-label">By role</p>
+          <ul>
+            <li><a href="tags/ceo.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">CEO &amp; Board</span><span class="rail-count">19</span></a></li>
+            <li><a href="tags/chro.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">CHRO</span><span class="rail-count">12</span></a></li>
+            <li><a href="tags/cfo.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">CFO</span><span class="rail-count">14</span></a></li>
+            <li><a href="tags/cto.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">CTO / CIO</span><span class="rail-count">25</span></a></li>
+            <li><a href="tags/cmo.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">CMO</span><span class="rail-count">6</span></a></li>
+            <li><a href="tags/legal-risk.html" class="rail-link"><span class="rail-dot dot-role"></span><span class="rail-text">Legal &amp; Risk</span><span class="rail-count">11</span></a></li>
+          </ul>
+        </div>
+        <div class="rail-group">
+          <p class="rail-label">By theme</p>
+          <ul>
+            <li><a href="tags/future-of-work.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">AI &amp; Future of Work</span><span class="rail-count">17</span></a></li>
+            <li><a href="tags/org-design.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">Org Design</span><span class="rail-count">17</span></a></li>
+            <li><a href="tags/tools-hacks.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">AI Tools &amp; Hacks</span><span class="rail-count">18</span></a></li>
+            <li><a href="tags/agents.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">Agents</span><span class="rail-count">19</span></a></li>
+            <li><a href="tags/ai-economics.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">AI Economics</span><span class="rail-count">18</span></a></li>
+            <li><a href="tags/financial-services.html" class="rail-link"><span class="rail-dot dot-theme"></span><span class="rail-text">Financial Services</span><span class="rail-count">11</span></a></li>
+          </ul>
+        </div>
+      </aside>
+      <div class="rail-backdrop" hidden></div>
+      <!-- nav:rail:end -->
+    <div class="page-content">
 
     <!-- Hero -->
-    <section class="hero">
-      <h1>AI &amp; Org, Curated</h1>
-      <p class="tagline">Where invention meets innovation meets real impact. AI and organizational design — hand in hand.</p>
+    <section class="list-hero">
+      <p class="list-eyebrow">AI &amp; Org, Curated</p>
+      <h1>Every issue, every angle</h1>
+      <p class="tagline">Where invention meets innovation meets real impact. AI and organizational design — hand in hand. Browse by issue, by section, or by the role and theme you care about.</p>
     </section>
-
-    <!-- Browse by issue or by topic (topic pages are generated by scripts/build-topics.js) -->
-    <nav class="topic-tabs" aria-label="Browse insights">
-        <a href="index.html" class="active" aria-current="page">By Issue</a>
-        <a href="topics/ai-news.html">AI News</a>
-        <a href="topics/change-management.html">AI Change Management</a>
-        <a href="topics/workplace-trends.html">AI Trends in the Workplace</a>
-        <a href="topics/misc-tools.html">Misc. &amp; AI Tools</a>
-    </nav>
 
     <!-- Search -->
     <div class="search-bar">
@@ -84,6 +146,7 @@
           </div>
           <h2>The Great Sorting, Boards Want AI Unit Economics, and an Org Briefing: 70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</h2>
           <p class="issue-summary">Software has split into two tiers: fast growers trade at 9.2x forward revenue, slow ones at 2.7x. Boards now want AI unit economics, and one agent workflow ran 15x over budget. Plus an Org briefing: 70% of employees use AI daily, and the org chart hasn't moved.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>The Great Sorting: Software Has Split Into Two Tiers</span></li><li><span class="part-kind kind-ai-news">News</span><span>Boards Stopped Asking for an AI Strategy. They Want AI Unit Economics.</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -95,6 +158,7 @@
           </div>
           <h2>Get Comfortable with the Uncomfortable: Why a Management Operating System Comes Before AI</h2>
           <p class="issue-summary">AI transformation is a change management project first. Why a management operating system (EOS, Scaling Up, Pinnacle) and an outside implementer are the prerequisite, and how comfort that feels like trust is closer to Lencioni's artificial harmony.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-change-management">Change</span><span>Get Comfortable with the Uncomfortable: Why a Management Operating System Comes Before AI</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip theme">Org Design</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -106,6 +170,7 @@
           </div>
           <h2>Nvidia's Eleven Days, Anthropic Below Its IPO Price, Banks Shut the Door on Agents, and Two Org Briefings: AI Is Cutting Hiring Before Jobs, and the Fractional CMO Rebuilt</h2>
           <p class="issue-summary">Nvidia beat by about $6.7B under its interim CEO, then reinstated Jensen Huang six days after saying it would not. Anthropic priced the largest IPO on record at $83 and closed below it on day four. The big banks start refusing customers' AI agents. Plus two Org briefings: Anthropic's workforce studies show hiring slowing before layoffs, and how AI rebuilds the fractional CMO for SMBs.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Nvidia's Eleven Days: A Record Quarter, Then a CEO Reversal</span></li><li><span class="part-kind kind-ai-news">News</span><span>Anthropic Prices the Largest IPO on Record, Then Trades Below It</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Banks Shut the Door on AI Agents</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>AI Is Cutting Hiring Before Jobs: What Anthropic's Two Workforce Studies Show</span></li><li><span class="part-kind kind-change-management">Change</span><span>The Fractional CMO, Rebuilt: From Strategy Deck to Running the Machine</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CMO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -117,6 +182,7 @@
           </div>
           <h2>Huang Out at Nvidia, the Outlook Outage, Anthropic's IPO Math, What Claude Fable 5.2 Can Do, and Two Org Briefings: the Flattened Middle and the AI-Enabled Fractional CFO</h2>
           <p class="issue-summary">Brief comments on the week's two loudest headlines: Jensen Huang's exit from Nvidia and Microsoft's day-long Outlook outage. Anthropic's IPO math (a ~$17B quarter under $895.4B of compute commitments), what Claude Fable 5.2 can do, and OpenAI's ChatGPT Wallet. Plus two Org briefings: why the thinned middle-management layer is carrying AI rollouts, and how AI rebuilds the fractional CFO for SMBs and the lower mid-market.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>The Week's Two Loudest Headlines: Huang Out at Nvidia, and the Outlook Outage</span></li><li><span class="part-kind kind-ai-news">News</span><span>Anthropic's IPO Math: A $17B Quarter Under $895.4B of Compute Commitments</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>Claude Fable 5.2 Is Out: What It Can Do</span></li><li><span class="part-kind kind-ai-news">News</span><span>Agents Get a Wallet</span></li><li><span class="part-kind kind-change-management">Change</span><span>The Flattened Middle Is Carrying Your AI Rollout</span></li><li class="part-more">+ 1 more</li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -128,6 +194,7 @@
           </div>
           <h2>AI Infrastructure Economics, Wealth Management's Move From Tools to Workflows — a Car Cost Calculator to Share, and a Stakeholder Change-Management Playbook</h2>
           <p class="issue-summary">Two AI-news pieces: the power-gated supply meeting compounding demand (with the AI-spend concentration chart — the top 1% sits ~680&times; above the median), and wealth management moving from AI tools to AI workflows. Plus a car cost-of-ownership calculator that factors in the time value of money (and the post-COVID new-vs-CPO reversal), and an interactive change-management playbook for framing the same AI fact to every stakeholder.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>AI Infrastructure Economics: A Power-Gated Supply Meets Compounding Demand</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>Wealth Management's AI Shift: From Tools to Workflows</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>🚗 A Tool to Share: an AI-Built Car Cost-of-Ownership Calculator</span></li><li><span class="part-kind kind-change-management">Change</span><span>Framing AI for Every Stakeholder: A Change-Management Playbook</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -139,6 +206,7 @@
           </div>
           <h2>OpenAI Becomes the Work Layer, AI Search Rewrites the Publisher Model, Why AI ROI Can't Be Tool-Led — What Loop Engineering Is, and How the Tech Function in Financial Services Is Adopting AI</h2>
           <p class="issue-summary">Three AI-news items — OpenAI's workspace agents move ChatGPT/Codex into the work layer, AI search rewrites the publisher model (and the SEO + AEO/GEO playbook), and why AI ROI can't be tool-led (workflows create ROI, not tools). Plus an AI Demystified on "loop engineering" — designing the system that prompts the agent, where the hard part is the check and the stop — and an Org Redesign briefing on AI for the technology function in financial services with a 14-table interactive dashboard.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>OpenAI Is Moving From Chatbot to Work Layer</span></li><li><span class="part-kind kind-ai-news">News</span><span>AI Search Is Rewriting the Publisher Model</span></li><li><span class="part-kind kind-change-management">Change</span><span>AI ROI Is Still Unclear — So Adoption Cannot Be Tool-Led</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>What Is Loop Engineering?</span></li><li><span class="part-kind kind-change-management">Change</span><span>AI for the Technology Function in Financial Services: The CTO's AI Decision</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">CMO</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -150,6 +218,7 @@
           </div>
           <h2>Codex vs. Claude Code, What AI Is (and Isn't) Learning From You, AI Adoption Strategy at Its Core — and How Legal, Risk &amp; Compliance Are Thinking About AI Transformation</h2>
           <p class="issue-summary">Why Codex deserves a second look (especially if you're not a developer), what your AI is and isn't actually learning from you (the model doesn't; the notebook does), and a brief on the U.S. government forcing Claude Fable 5 &amp; Mythos 5 offline — the disruption that delayed this issue. Plus two Org stories: a practical AI-adoption strategy and an interactive briefing on AI for Enterprise Legal, Risk &amp; Compliance.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-misc-tools">Tools</span><span>Why It's Worth Giving Codex a Second Look — Especially If You're Not a Developer</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>Does Your AI Actually Learn From You?</span></li><li><span class="part-kind kind-ai-news">News</span><span>Brief: U.S. Government Forces Shutdown of Claude Fable 5 &amp; Mythos 5</span></li><li><span class="part-kind kind-change-management">Change</span><span>AI Education &amp; Adoption Strategy: Three Insights at the Core</span></li><li><span class="part-kind kind-change-management">Change</span><span>AI for Enterprise Legal, Risk &amp; Compliance: The Dual Mandate</span></li></ul><div class="card-tags"><span class="tag-chip role">CHRO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -161,6 +230,7 @@
           </div>
           <h2>The Token-Price Reckoning — and the Enterprise Investment Management AI Transformation</h2>
           <p class="issue-summary">One story this week, because it reprices everything else: why the cheap-AI era is ending, why physics (the power grid, five-year transformer lead times) is the reason, and what to do in the window that's still open — subsidies, the Microsoft-Claude-Code signal, the China energy asymmetry, and three moves for buyers. Plus an interactive executive briefing on Enterprise Investment Management AI Transformation: the CIO's AI decision, with ten reference tables.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>The Token-Price Reckoning</span></li><li><span class="part-kind kind-change-management">Change</span><span>Enterprise Investment Management AI Transformation: The CIO's AI Decision</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -172,6 +242,7 @@
           </div>
           <h2>Agents Leave the Chatbox: Claude Orchestrates Workflows, Codex Lands on Windows, Copilot Embeds in Microsoft 365 — and Why the Bottleneck Is Organizational</h2>
           <p class="issue-summary">Agents move out of the chat window and into real work environments: Claude Opus 4.8 Dynamic Workflows and subagents, OpenAI's Codex inside local Windows, and the Microsoft 365 Copilot redesign — each with a demo. Plus an Org briefing from a closed-door "AI in the Workplace" conference of frontier researchers: five takeaways and an interactive dashboard on why the bottleneck is organizational, not technical.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Claude Opus 4.8 and Dynamic Workflows: Claude Code Plans, Coordinates Subagents, and Verifies Its Own Output</span></li><li><span class="part-kind kind-ai-news">News</span><span>OpenAI's Codex Comes to Windows: Agentic Coding Inside the Developer's Actual Machine</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Microsoft 365 Copilot Redesign: The Enterprise Version of the Same Trend</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>AI in the Workplace: Five Takeaways From a Closed-Door Conference of the People Building the Evidence</span></li></ul><div class="card-tags"><span class="tag-chip role">CHRO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -183,6 +254,7 @@
           </div>
           <h2>Small Business, Financial Services, the End of Flat-Rate AI — and the CMO's AI Decision</h2>
           <p class="issue-summary">Trying a more concise format this week: Anthropic's Claude for Small Business plugin (with step-by-step video), a walkthrough of Claude for Financial Services, the end of all-you-can-eat AI subscriptions and why PowerPoint generation is the place you'll notice token costs first — plus an interactive executive briefing dashboard on the CMO's AI decision.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-misc-tools">Tools</span><span>Claude for Small Business: A Step-by-Step Walkthrough of the New Plugin</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>Claude for Financial Services: A Step-by-Step Walkthrough Worth Seven Minutes</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Token Meter Is Creeping Onto Your AI Bill — and PowerPoint Is Where You'll Notice First</span></li><li><span class="part-kind kind-change-management">Change</span><span>The CMO's AI Decision: From Content Speed to Operating-Model Reinvention</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CMO</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -194,6 +266,7 @@
           </div>
           <h2>The Talent Paradox in Hyper-Growth: Why You Need Outsiders to Build the System and Insiders to Keep the Soul</h2>
           <p class="issue-summary">Standalone deep dive on the talent question scaling companies most often get wrong: when to hire executives from outside, when to promote from within. Built around a portfolio-decision framework — outsiders to transplant the operating system, insiders to preserve identity, and a stage-by-stage map of who the company actually needs next.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-change-management">Change</span><span>The Talent Paradox in Hyper-Growth: Why You Need Outsiders to Build the System and Insiders to Keep the Soul</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip theme">Org Design</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -205,6 +278,7 @@
           </div>
           <h2>Claude Starts Dreaming, Anthropic Opens the Legal Stack — and How Enterprise HR Is Quietly Redesigning the Enterprise</h2>
           <p class="issue-summary">Claude Managed Agents get a between-session memory-curation feature, Anthropic open-sources the legal vertical (12 plugins, 80+ agents) two weeks after finance — plus a deep-dive essay with an interactive dashboard on how enterprise HR is redesigning HR, the operating model, and the enterprise around AI.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Claude Starts Dreaming: Self-Improving Agents Between Sessions</span></li><li><span class="part-kind kind-ai-news">News</span><span>Anthropic Opens Claude for Legal: 12 Practice Areas, 80+ Agents, Apache 2.0</span></li><li><span class="part-kind kind-change-management">Change</span><span>How Enterprise HR Is Using AI to Redesign Itself — and the Enterprise Around It</span></li></ul><div class="card-tags"><span class="tag-chip role">CHRO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -216,6 +290,7 @@
           </div>
           <h2>Special Issue: Anthropic Open-Sources the Wall Street Analyst — and Why You Need to Find Your Katie</h2>
           <p class="issue-summary">Going deep on the single most asked-about story this week: Anthropic's financial-services agent launch — 10 end-to-end agents, 11 licensed connectors, 16,500 GitHub stars in five days. Plus the Org essay "Finding Nemo" on the throughput-literate translator AI transformation actually needs.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Anthropic Open-Sources the Wall Street Analyst: Ten Agents, Eleven Connectors, 16.5k Stars</span></li><li><span class="part-kind kind-change-management">Change</span><span>Finding Nemo: The Quiet Constraint on AI Transformation in Financial Services</span></li></ul><div class="card-tags"><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -227,6 +302,7 @@
           </div>
           <h2>Single-Vendor Risk, Microsoft's Latest Brand Reshuffle, the Founder Exodus — and Why You Should Stop Asking AI to Make Better Slides</h2>
           <p class="issue-summary">Opus 4.7 hallucinations expose single-vendor supply-chain risk, Microsoft launches Agent 365 (with another rebranding tax), the Big Tech founder exodus reshapes how AI companies get started — plus an essay on why most AI adoption is still stuck on the wrong question.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Opus 4.7 Hallucinations Persist — and Why Single-Vendor AI Strategy Is a Supply-Chain Problem</span></li><li><span class="part-kind kind-ai-news">News</span><span>Microsoft Agent 365 Launches — Real Capability, Plus Microsoft's Trademark Brand Whiplash</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Founder Exodus: Senior AI Staff Leaving Meta, Google, OpenAI to Start Their Own — and Why the Playbook Is Different This Time</span></li><li><span class="part-kind kind-change-management">Change</span><span>Stop Asking AI to Make Better Slides</span></li></ul><div class="card-tags"><span class="tag-chip role">CHRO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -238,6 +314,7 @@
           </div>
           <h2>Capital Flows, Workflow Agents — and Why Behavioral Coaching Is Still the Advisor's Moat</h2>
           <p class="issue-summary">Google's $40B Anthropic deal and the Cigna CTO Cursor data point, Claude Design + Writer finally crack slides, ChatGPT Images 2.0 questions how much real photography you need, and ChatGPT agents reshape the LangChain stack — plus a long essay on AI as behavioral coach and the advisor's moat.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Massive Capital Moves: Google's $40B Anthropic Deal, Cursor at $50B, and What Cigna's CTO Told Me</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>Slides Finally Get Their AI Moment: Claude Design and Writer Enterprise Show Real Promise</span></li><li><span class="part-kind kind-misc-tools">Tools</span><span>ChatGPT Images 2.0: The First Image Model That Makes You Question How Much Real Photography You Need</span></li><li><span class="part-kind kind-ai-news">News</span><span>ChatGPT for Clinicians + Workspace Agents: How Much Room Is Left for LangChain, LangGraph, and n8n?</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>AI, Emotion, and Behavioral Coaching</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">CMO</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -249,6 +326,7 @@
           </div>
           <h2>AI's Report Card Is In, Opus 4.7 Has Mixed Reviews, and What the First Emperor Can Teach You About Standardization</h2>
           <p class="issue-summary">Stanford AI Index drops (50-84% of K-12 students use AI for schoolwork), JP Morgan's AI economics deck, Opus 4.7 ships with hallucination concerns, human scientists trounce AI agents, a lawyer gets suspended — and why Qin Shi Huang's 2,200-year-old lesson on centralization still holds.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-workplace-trends">Workplace</span><span>Stanford AI Index 2026: AI's Annual Report Card Is In</span></li><li><span class="part-kind kind-ai-news">News</span><span>JP Morgan AI Presentation: The Economics of AI Infrastructure</span></li><li><span class="part-kind kind-ai-news">News</span><span>Claude Opus 4.7 Ships — Impressive Design, But Early Users Report More Hallucinations</span></li><li><span class="part-kind kind-ai-news">News</span><span>Human Scientists Still Trounce AI Agents on Complex Tasks</span></li><li><span class="part-kind kind-ai-news">News</span><span>Lawyer Suspended After Brief Contains 57 Defective Citations — 20 AI Hallucinations</span></li><li class="part-more">+ 1 more</li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -260,6 +338,7 @@
           </div>
           <h2>AI in Your Wallet, 12 Agents Nobody Talks To, and the 2,000-Year Org Chart Problem</h2>
           <p class="issue-summary">Perplexity moves into financial advisory, 12 agents per enterprise but 50% siloed — and the history of hierarchy from Rome to railroads, what Dorsey gets right about AI dismantling it, and what he's overstating.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>AI Moves Into Your Wallet: Perplexity, Portfolio Intelligence, and the New Competition for Financial Clients</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>12 Agents Per Company, 50% Siloed: The Enterprise Agent Reality Check</span></li><li><span class="part-kind kind-change-management">Change</span><span>From the Roman Legion to the Org Chart: What Dorsey Gets Right — and What He's Overstating</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">Financial Services</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -271,6 +350,7 @@
           </div>
           <h2>The Next Models Are Coming, Agents Are Scaling — and None of It Matters Until You Rebuild the Process</h2>
           <p class="issue-summary">GPT-5.5 Spud and Claude Mythos 5 are in the making, AI agents cross from pilot to production at scale, Microsoft Copilot Cowork goes GA — and why AI won't unlock its true power until you redesign the factory around it.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>GPT-5.5 &quot;Spud&quot; and Claude Mythos 5: The Next Frontier Models Are in the Works</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>Agents at Scale: AI Deployment Crosses From Pilot to Production</span></li><li><span class="part-kind kind-ai-news">News</span><span>Microsoft Copilot Expands: Multi-Model Research Available Now, Cowork and Skills Going GA This Month</span></li><li><span class="part-kind kind-change-management">Change</span><span>AI as Normal Technology — and Why It Won't Work Until You Rebuild the Process</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CTO / CIO</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -282,6 +362,7 @@
           </div>
           <h2>Shutdowns, Power Struggles, and the Two-Boss Problem</h2>
           <p class="issue-summary">OpenAI kills Sora ($15M/day burn), Claude fights OpenClaw with remote control, the White House frames AI policy, data centers face energy backlash, token costs exceed human workers — plus: why everyone has two bosses.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>OpenAI Kills Sora: $15M/Day Burn Rate, $2.1M Total Revenue, Disney Walks</span></li><li><span class="part-kind kind-ai-news">News</span><span>Claude Gets Remote Control: Anthropic's Direct Strike at OpenClaw</span></li><li><span class="part-kind kind-ai-news">News</span><span>White House Releases National AI Policy Framework — But Is Washington Ready?</span></li><li><span class="part-kind kind-ai-news">News</span><span>AI's Energy Crisis Goes Political: Local Bans, Grid Strain, and a Fusion Bet</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>When AI Costs More Than People: The Token Economics Reality Check</span></li><li class="part-more">+ 1 more</li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CFO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -293,6 +374,7 @@
           </div>
           <h2>Agents, Jobs, and the Productivity Puzzle</h2>
           <p class="issue-summary">Jensen Huang declares AI agents the new OS, Karpathy's viral job map sparks backlash, the hard evidence on GenAI productivity tells a complicated story — and why your people are too loyal to you.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>Jensen Huang Declares AI Agents the New Operating System at GTC 2026</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Agent Wars: OpenClaw vs. Claude Code vs. Perplexity Computer vs. Manus</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>Karpathy's AI Job Exposure Map Goes Viral, Then Gets Deleted</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>BCG × Harvard: GenAI Boosts Consultants 12–25% — But Only Inside the &quot;Jagged Frontier&quot;</span></li><li><span class="part-kind kind-workplace-trends">Workplace</span><span>Danish Study of 25,000 Workers: AI Chatbots Show Zero Impact on Earnings or Hours</span></li><li class="part-more">+ 4 more</li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">Org Design</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">Agents</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -304,6 +386,7 @@
           </div>
           <h2>The Color of Money: How Brands Use Color to Signal Cheap, Premium, and Everything Between</h2>
           <p class="issue-summary">Why luxury brands choose black and gold while fast food chains reach for red and yellow. Plus: how AmEx, Chase Sapphire, and Apple use color tiers to signal good, better, best within a single brand.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-misc-tools">Tools</span><span>The Color of Money: How Brands Use Color to Signal Cheap, Premium, and Everything Between</span></li></ul><div class="card-tags"><span class="tag-chip role">CMO</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -315,6 +398,7 @@
           </div>
           <h2>Power, Profit, and Panic: AI's Most Turbulent Week Yet</h2>
           <p class="issue-summary">GPT-5.4 brings AI to Excel with Wall Street data feeds, Google's Nano Banana 2 hits 650M users, the Pentagon blacklists Anthropic, and the AI consciousness debate erupts.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>OpenAI Launches GPT-5.4 with 1M Token Context and ChatGPT for Excel</span></li><li><span class="part-kind kind-ai-news">News</span><span>Google's Nano Banana 2: Pro-Quality Image Generation at Flash Speed and Price</span></li><li><span class="part-kind kind-ai-news">News</span><span>OpenAI Hits $25B ARR, Anthropic Closes Gap at $19B — But Neither Is Profitable</span></li><li><span class="part-kind kind-ai-news">News</span><span>Pentagon Blacklists Anthropic as &quot;Supply Chain Risk&quot; After AI Guardrails Standoff</span></li><li><span class="part-kind kind-ai-news">News</span><span>OpenAI Swoops In on Pentagon Deal — Then Scrambles to Add Guardrails</span></li><li class="part-more">+ 2 more</li></ul><div class="card-tags"><span class="tag-chip role">CHRO</span><span class="tag-chip role">CFO</span><span class="tag-chip role">CMO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI &amp; Future of Work</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -326,6 +410,7 @@
           </div>
           <h2>The Race Heats Up: GPT-5 Benchmarks, EU AI Act Enforcement Begins</h2>
           <p class="issue-summary">OpenAI's GPT-5 benchmarks leak early, the EU AI Act enters its enforcement phase, and the open-source community rallies around a surprising new contender.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-ai-news">News</span><span>GPT-5 Benchmark Results Leaked: Reasoning Scores Jump 40%</span></li><li><span class="part-kind kind-ai-news">News</span><span>Google DeepMind Unveils Gemini Ultra 2.0 with Real-Time Video Understanding</span></li><li><span class="part-kind kind-ai-news">News</span><span>EU AI Act Enforcement Begins: What Companies Need to Know</span></li><li><span class="part-kind kind-ai-news">News</span><span>DeepSeek-V3 Punches Above Its Weight with Novel MoE Architecture</span></li><li><span class="part-kind kind-ai-news">News</span><span>The Scaling Laws Are Breaking — And That's a Good Thing</span></li><li class="part-more">+ 1 more</li></ul><div class="card-tags"><span class="tag-chip role">CTO / CIO</span><span class="tag-chip role">Legal &amp; Risk</span><span class="tag-chip theme">AI Tools &amp; Hacks</span><span class="tag-chip theme">AI Economics</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -337,6 +422,7 @@
           </div>
           <h2>AI Headlines vs. Reality: Capability &ne; Impact</h2>
           <p class="issue-summary">Block cuts half its workforce "because of AI," a viral scenario predicts a 38% market crash — but how much is signal and how much is narrative? Three takeaways on what the evidence actually says.</p>
+          <!-- nav:card:start --><ul class="card-parts"><li><span class="part-kind kind-workplace-trends">Workplace</span><span>AI Headlines vs. Reality: Capability ≠ Impact</span></li></ul><div class="card-tags"><span class="tag-chip role">CEO &amp; Board</span><span class="tag-chip theme">AI &amp; Future of Work</span></div><!-- nav:card:end -->
         </a>
       </li>
 
@@ -356,6 +442,7 @@
       <p class="subscribe-msg" role="status" aria-live="polite"></p>
     </section>
 
+    </div>
   </main>
 
   <!-- Footer -->

@@ -16,11 +16,13 @@ To publish a new issue:
    - Write the editorial section (2–4 paragraphs)
    - Add curated links with source badges and category tags
    - Give every piece (each story, Org briefing, tool callout) a topic tag: `id="short-slug" data-topic="TOPIC"` (see below)
+   - Give every piece its role and theme tags: `data-tags="cfo ai-economics"` (see Browse by Role and Theme)
    - Update previous/next navigation links
 
 3. **Update `index.html`**
    - Add a new `<li>` issue card at the top of the issue list
    - Include `data-search` keywords for search filtering
+   - Leave out the pieces list and tag chips: the build adds them to the card (between `nav:card` markers)
 
 4. **Update `feed.xml`**
    - Add a new `<item>` entry at the top of the channel
@@ -49,7 +51,7 @@ When a push to `master` **adds** a new `issues/YYYY-MM-DD.html`, `.github/workfl
 
 ## Browse by Topic
 
-Besides the by-date issue list, Insights has four topic views generated from the issues themselves: `topics/ai-news.html`, `topics/change-management.html`, `topics/workplace-trends.html`, `topics/misc-tools.html`.
+Besides the by-date issue list, Insights has four section views generated from the issues themselves: `topics/ai-news.html`, `topics/change-management.html`, `topics/workplace-trends.html`, `topics/misc-tools.html`.
 
 `scripts/build-topics.js` scans `issues/YYYY-MM-DD.html` for elements with `data-topic` and lists each one, newest issue first, linking back to `issues/<date>.html#<id>`. Nothing is copied or rewritten. The issue pages stay the source of truth, and the generated `topics/*.html` files should not be edited by hand.
 
@@ -61,6 +63,31 @@ Besides the by-date issue list, Insights has four topic views generated from the
 | `misc-tools` | Misc. & AI Tools |
 
 Title comes from the first `<h3>`/`<h4>` in the piece (or the tag itself if it's a heading); summary is the first `<p>` after the title. Override either with `data-title="..."` / `data-summary="..."`.
+
+## Browse by Role and Theme
+
+Every page that lists issues or pieces (home, `topics/`, `tags/`) has a side rail with three groups: **Browse** (all issues and the four sections), **By role** and **By theme**. On phones the rail becomes a drawer opened from the Browse bar, with a row of quick chips beside it.
+
+Tags are set per piece with `data-tags`, space-separated. The list, labels and blurbs live in `TAGS` in `scripts/issues.js`; add a tag there and it gets a page, a rail entry and a chip.
+
+| `data-tags` | Label | Group |
+|---|---|---|
+| `ceo` | CEO & Board | role |
+| `chro` | CHRO | role |
+| `cfo` | CFO | role |
+| `cto` | CTO / CIO | role |
+| `cmo` | CMO | role |
+| `legal-risk` | Legal & Risk | role |
+| `future-of-work` | AI & Future of Work | theme |
+| `org-design` | Org Design | theme |
+| `tools-hacks` | AI Tools & Hacks | theme |
+| `agents` | Agents | theme |
+| `ai-economics` | AI Economics | theme |
+| `financial-services` | Financial Services | theme |
+
+`scripts/build-topics.js` writes `tags/<key>.html` (a tag with no pieces gets no page), the rail in `index.html` (`nav:rail` markers), each home-page card's pieces and tag chips (`nav:card`), and each issue's tag chips (`nav:tags`). Do not edit inside the `nav:` markers or in `tags/`.
+
+Issue pages get an "In this issue" rail built in the browser by `js/main.js` from the page's own sections: Editor's Take, each `data-topic` piece grouped by section, the Org briefing's `<h3>` sub-sections, essay `<h2>`s, and the standalone-article list. It highlights the section in view; on phones it is a bar under the header that opens as a bottom sheet. No per-issue work is needed.
 
 ## Search and AI-engine plumbing
 

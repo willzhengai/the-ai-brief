@@ -11,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ROOT, TOPICS, decode, escape, text, truncate, parseIssue, issueFiles } = require('./issues');
+const { ROOT, TOPICS, TAGS, decode, escape, text, truncate, parseIssue, issueFiles } = require('./issues');
 
 const ORIGIN = 'https://purplepai.com';
 const SITE = ORIGIN + '/insights';
@@ -278,6 +278,13 @@ function main() {
       ld: [{ '@type': 'CollectionPage', url: page.url, name: topic.label, description: topic.blurb, isPartOf: BLOG }],
     }));
   }
+  const tagPages = TAGS.filter((t) => fs.existsSync(path.join(ROOT, 'tags', `${t.key}.html`)));
+  for (const tag of tagPages) {
+    injectHead(`tags/${tag.key}.html`, (page) => ({
+      type: 'website',
+      ld: [{ '@type': 'CollectionPage', url: page.url, name: tag.label, description: tag.blurb, isPartOf: BLOG }],
+    }));
+  }
   const dashboards = fs.readdirSync(path.join(ROOT, 'dashboards')).filter((f) => f.endsWith('.html')).sort();
   for (const f of dashboards) injectHead(`dashboards/${f}`, () => ({ type: 'website', ld: [] }));
 
@@ -287,6 +294,7 @@ function main() {
     ['', latest],
     ['about.html', null],
     ...TOPICS.map((t) => [`topics/${t.key}.html`, latest]),
+    ...tagPages.map((t) => [`tags/${t.key}.html`, latest]),
     ...issues.map(({ issue }) => [`issues/${issue.file}`, issue.iso]),
     ...entries.map(({ issue, piece }) => [`articles/${piece.id}.html`, issue.iso]),
     ...dashboards.map((f) => [`dashboards/${f}`, null]),

@@ -21,15 +21,39 @@ const TOPICS = [
   {
     key: 'workplace-trends',
     label: 'AI Trends in the Workplace',
+    short: 'Workplace Trends',
     blurb: 'What the evidence says about AI at work — productivity, jobs, adoption data, and how roles are changing.',
   },
   {
     key: 'misc-tools',
     label: 'Misc. & AI Tools',
+    short: 'Misc. & Tools',
     blurb: 'Hands-on tool walkthroughs, AI explainers, and the occasional detour worth sharing.',
   },
 ];
 const TOPIC_KEYS = new Set(TOPICS.map((t) => t.key));
+
+// Tags cut across topics: who a piece is for (role) and what it is about (theme). A piece lists
+// them in data-tags="cfo ai-economics", space-separated. Each tag gets a page at tags/<key>.html.
+const TAGS = [
+  { key: 'ceo', group: 'role', label: 'CEO & Board', blurb: 'For the CEO and the board: strategy, capital, and the org decisions AI forces.' },
+  { key: 'chro', group: 'role', label: 'CHRO', blurb: 'For the CHRO: talent, hiring, roles, and how AI changes the workforce.' },
+  { key: 'cfo', group: 'role', label: 'CFO', blurb: 'For the CFO: AI unit economics, token costs, capital, and ROI.' },
+  { key: 'cto', group: 'role', label: 'CTO / CIO', blurb: 'For the CTO and CIO: models, platforms, agents, and the technology operating model.' },
+  { key: 'cmo', group: 'role', label: 'CMO', blurb: 'For the CMO: content, search, brand, and the marketing operating model.' },
+  { key: 'legal-risk', group: 'role', label: 'Legal & Risk', blurb: 'For the GC, CRO, and compliance: regulation, liability, and AI risk.' },
+  { key: 'future-of-work', group: 'theme', label: 'AI & Future of Work', blurb: 'What the evidence says about AI, jobs, productivity, and how work is changing.' },
+  { key: 'org-design', group: 'theme', label: 'Org Design', blurb: 'Structure, layers, operating models, and how organizations redesign around AI.' },
+  { key: 'tools-hacks', group: 'theme', label: 'AI Tools & Hacks', blurb: 'Hands-on tools, walkthroughs, and practical ways to get more out of AI.' },
+  { key: 'agents', group: 'theme', label: 'Agents', blurb: 'AI agents: what ships, what works in production, and what it means for work.' },
+  { key: 'ai-economics', group: 'theme', label: 'AI Economics', blurb: 'The money behind AI: compute, pricing, infrastructure, and the deals.' },
+  { key: 'financial-services', group: 'theme', label: 'Financial Services', blurb: 'AI in banking, wealth, and investment management.' },
+];
+const TAG_GROUPS = [
+  { key: 'role', label: 'By role' },
+  { key: 'theme', label: 'By theme' },
+];
+const TAG_KEYS = new Set(TAGS.map((t) => t.key));
 const STANDALONE_MIN_WORDS = 150;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ne: '≠', mdash: '—', ndash: '–', middot: '·', rarr: '→', larr: '←', hellip: '…', times: '×', minus: '−', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
@@ -170,6 +194,9 @@ function parseIssue(file) {
       summary = p ? p[1] : '';
     }
 
+    const tags = (attr(attrs, 'data-tags') || '').split(/\s+/).filter(Boolean);
+    for (const t of tags) if (!TAG_KEYS.has(t)) console.warn(`warn: ${file}: unknown data-tags "${t}" — ignored`);
+
     const id = attr(attrs, 'id');
     if (!id) console.warn(`warn: ${file}: piece "${text(title || '')}" has no id — will link to top of issue`);
 
@@ -179,6 +206,7 @@ function parseIssue(file) {
     const body = rebase(pieceBody(html, tag, attrs, after, titleSpan), file);
     pieces.push({
       topic,
+      tags: tags.filter((t) => TAG_KEYS.has(t)),
       id,
       title: text(title || issue.number).replace(/^\d+\s*·\s*/, ''),
       summary: truncate(text(summary), 260),
@@ -199,4 +227,4 @@ function issueFiles() {
     .reverse();
 }
 
-module.exports = { ROOT, ISSUES_DIR, TOPICS, decode, escape, text, truncate, parseIssue, issueFiles };
+module.exports = { ROOT, ISSUES_DIR, TOPICS, TAGS, TAG_GROUPS, decode, escape, text, truncate, parseIssue, issueFiles };
