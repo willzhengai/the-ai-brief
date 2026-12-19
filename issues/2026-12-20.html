@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Issue #22: An AI CEO's 12 Predictions for 2027, Scored</title>
+  <meta name="description" content="Section CEO Greg Shove's 2026 in ten numbers and his twelve AI predictions for 2027, each with my odds. Org briefing: agent-to-human hours replaces seat counts, the CFO becomes head of AI, and Builders Programs replace Champions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .source-list { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-border); }
+    .source-list strong { color: var(--color-text); }
+    .source-list a { margin-right: 0.5rem; }
+
+    .strategic-read { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent); border-radius: 6px; padding: 0.75rem 1.1rem; margin: 0.75rem 0 0; font-size: 0.92rem; }
+    .strategic-read strong { color: var(--color-accent); }
+
+    .tldr-block { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent-org); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tldr-block p { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .tldr-block p:last-child { margin-bottom: 0; }
+
+    /* Stat cards + chart figure */
+    .stat-fig { margin: 1.75rem 0 0.5rem; }
+    .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--color-text-muted); font-weight: 600; }
+    .stat-card .val { font-size: 1.9rem; font-weight: 800; color: var(--color-text); line-height: 1.1; margin: 2px 0; }
+    .stat-card .sub { font-size: 0.72rem; color: var(--color-text-muted); }
+    .stat-chart { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; padding: 8px; }
+    .stat-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 600px) { .stat-cards { grid-template-columns: 1fr; } .stat-card .val { font-size: 1.6rem; } }
+
+
+    .plain-list { margin: 0.25rem 0 1rem 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--color-text); }
+    .plain-list li { margin-bottom: 0.45rem; }
+
+    .clip-fig { margin: 1.25rem 0 1rem; }
+    .clip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .clip-grid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-alt); }
+    .clip-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+    @media (max-width: 600px) { .clip-grid { grid-template-columns: 1fr; } }
+
+    .cmp-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .cmp-table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.5; }
+    .cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-border); }
+    .cmp-table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); border-bottom: 2px solid var(--color-border); }
+    .cmp-table thead th:last-child { color: var(--color-accent-org); }
+    .cmp-table tbody td:first-child { font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+
+    .org-article ol { margin: 0 0 1rem 1.25rem; line-height: 1.8; }
+    .org-article ol li { margin-bottom: 0.6rem; }
+    .slide-img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; }
+    .pred-table td:first-child { width: 1.5rem; }
+    .pred-table tr.ring td { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-accent-org); font-weight: 700; background: var(--color-bg-alt); padding-top: 0.45rem; padding-bottom: 0.45rem; }
+    .odds { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; color: #fff; }
+    .odds.likely { background: #0d9488; } .odds.coin { background: #d97706; } .odds.long { background: #9ca3af; }
+  </style>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://purplepai.com/insights/issues/2026-12-20.html">
+  <meta property="og:site_name" content="AI &amp; Org, Curated">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://purplepai.com/insights/issues/2026-12-20.html">
+  <meta property="og:title" content="Issue #22: An AI CEO's 12 Predictions for 2027, Scored">
+  <meta property="og:description" content="Section CEO Greg Shove's 2026 in ten numbers and his twelve AI predictions for 2027, each with my odds. Org briefing: agent-to-human hours replaces seat counts, the CFO becomes head of AI, and Builders Programs replace Champions.">
+  <meta property="og:image" content="https://purplepai.com/insights/images/og-insights.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Will Zheng">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Issue #22: An AI CEO's 12 Predictions for 2027, Scored. Plus an Org Briefing: Agent-to-Human Hours Is the New…","description":"Section CEO Greg Shove's 2026 in ten numbers and his twelve AI predictions for 2027, each with my odds. Org briefing: agent-to-human hours replaces seat counts, the CFO becomes head of AI, and Builders Programs replace Champions.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","@id":"https://purplepai.com/about/#will-zheng","name":"Will Zheng","url":"https://purplepai.com/about/","sameAs":["https://www.linkedin.com/in/weihuazheng/"]},"publisher":{"@type":"Organization","@id":"https://purplepai.com/#organization","name":"PurplePAI","url":"https://purplepai.com/","logo":{"@type":"ImageObject","url":"https://purplepai.com/apple-touch-icon.png"}},"image":"https://purplepai.com/insights/images/og-insights.png","mainEntityOfPage":"https://purplepai.com/insights/issues/2026-12-20.html","isPartOf":{"@type":"Blog","@id":"https://purplepai.com/insights/#blog","name":"AI & Org, Curated","url":"https://purplepai.com/insights/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://purplepai.com/insights/"},{"@type":"ListItem","position":2,"name":"Issue #22","item":"https://purplepai.com/insights/issues/2026-12-20.html"}]}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="../index.html">Issues</a>
+        <a href="../about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Issue Header -->
+    <div class="issue-header">
+      <div class="issue-meta">
+        <span class="issue-number">Issue #22</span>
+        <span>December 20, 2026</span>
+      </div>
+      <h1>An AI CEO's 12 Predictions for 2027, Scored. Plus an Org Briefing: Agent-to-Human Hours Is the New Headcount.</h1>
+    </div>
+
+    <!-- Editorial -->
+    <section class="editorial">
+      <h2>Editor's Take</h2>
+      <p>On December 17, Section CEO Greg Shove gave his AI predictions for executives in 2027. This issue is my takeaway, mostly in pictures: his 2026 in ten numbers, his twelve calls with my odds on each, and the org changes I would make in the first quarter because of them.</p>
+      <p>His most useful idea is a metric: agent-to-human hours. If boards adopt it, it replaces seat licenses and headcount as the way they read AI adoption. Issue #21 promised roles and hiring next; part of that lands in this issue's briefing, and the full piece moves to #23.</p>
+    </section>
+
+    <!-- Curated Links -->
+    <section class="curated-links">
+      <h2>This Week's Stories</h2>
+
+      <!-- 1. 2026 in review -->
+      <article class="link-item" id="2026-in-review-ai-in-ten-numbers" data-topic="ai-news" data-tags="ceo cfo ai-economics">
+        <div class="link-item-header">
+          <h3>2026 in Ten Numbers: The Year AI Started Moving Markets</h3>
+          <span class="source-badge">Section</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>Shove opened with the year in review.</strong> The ten events he picked share one trait: each moved a market, a law, or a stock price.</p>
+
+        <figure class="stat-fig">
+          <div class="stat-cards">
+            <div class="stat-card"><div class="lbl">Software market value lost</div><div class="val">$1T</div><div class="sub">in one week, after Anthropic launched Claude Coworking</div></div>
+            <div class="stat-card"><div class="lbl">OpenAI funding round</div><div class="val">$122B</div><div class="sub">largest in Silicon Valley history</div></div>
+            <div class="stat-card"><div class="lbl">Anthropic IPO</div><div class="val">$81B</div><div class="sub">raised; now trading around $1.6T</div></div>
+            <div class="stat-card"><div class="lbl">ChatGPT users</div><div class="val">1B</div><div class="sub">while Claude passed it in revenue</div></div>
+            <div class="stat-card"><div class="lbl">Chinese models' share</div><div class="val">46%</div><div class="sub">of enterprise AI traffic</div></div>
+            <div class="stat-card"><div class="lbl">Waymo paid rides</div><div class="val">500K</div><div class="sub">per week</div></div>
+            <div class="stat-card"><div class="lbl">Labs at the frontier</div><div class="val">5</div><div class="sub">Gemini took #2 to #3 at half Claude's cost</div></div>
+            <div class="stat-card"><div class="lbl">Jensen Huang's time out</div><div class="val">11 days</div><div class="sub">resigned, rehired; Nvidia +31%, then gave it back</div></div>
+            <div class="stat-card"><div class="lbl">First state</div><div class="val">Utah</div><div class="sub">lets AI renew prescriptions</div></div>
+          </div>
+          <figcaption class="stat-cap">Figures as Shove presented them on December 17; not independently verified here. Merriam-Webster's 2026 word of the year was "AI slop." Shove's pick for 2027: "agency."</figcaption>
+        </figure>
+
+        <figure class="stat-fig">
+          <img class="slide-img" src="../images/issue22-whiplash.webp" width="1600" height="900" loading="lazy" alt="Chart of 2026 AI market volatility: peak capital from OpenAI's $122B raise and Anthropic's IPO, the $1T software sell-off after Claude Coworking, Jensen Huang's resignation and rehire, and Gemini reaching frontier capability at half Claude's cost.">
+          <figcaption class="stat-cap">The 2026 whiplash, from my visual summary of the session.</figcaption>
+        </figure>
+
+        <p class="link-summary"><em>My brief comment:</em> the $1T week is the number to remember. Investors priced a single product launch as a threat to a whole software category, and they will do it again. Every software vendor you buy from now carries that risk in its roadmap and its pricing.</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> before renewals in 2027, ask each major software vendor what happens to its product if a frontier lab ships the same workflow as a feature, and keep contracts short where the answer is vague. <em>The counterargument:</em> stock moves are not adoption. Most enterprises changed little in 2026, and a sell-off says more about investor fear than about your vendors' customers leaving.</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://www.sectionai.com/events/live-events/an-ai-ceos-2027-predictions-for-executives" target="_blank" rel="noopener">Section: An AI CEO's 2027 Predictions for Executives (Greg Shove, recording)</a>
+        </div>
+      </article>
+
+      <!-- 2. Twelve predictions -->
+      <article class="link-item" id="ai-ceo-12-predictions-for-2027-scored" data-topic="ai-news" data-tags="ceo cfo cmo chro legal-risk">
+        <div class="link-item-header">
+          <h3>Twelve AI Predictions for 2027, With My Odds</h3>
+          <span class="source-badge">Section</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>Shove made twelve calls, from frontier labs down to the entry-level hire.</strong> I sorted them by where they land and gave each my odds. I rate seven likely, two a coin flip, and three long shots.</p>
+
+        <figure class="stat-fig">
+          <svg class="stat-chart" viewBox="0 0 640 74" role="img" aria-label="My odds on the twelve predictions: 7 likely, 2 coin flip, 3 long shot.">
+            <rect x="10" y="12" width="361" height="30" fill="#0d9488" rx="4"/>
+            <rect x="373" y="12" width="102" height="30" fill="#d97706"/>
+            <rect x="477" y="12" width="153" height="30" fill="#9ca3af" rx="4"/>
+            <text x="190" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter, sans-serif">7 Likely</text>
+            <text x="424" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter, sans-serif">2 Coin flip</text>
+            <text x="553" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Inter, sans-serif">3 Long shot</text>
+            <text x="10" y="64" fill="#6b7280" font-size="12" font-family="Inter, sans-serif">My odds on Shove's twelve calls for 2027</text>
+          </svg>
+        </figure>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table pred-table">
+          <thead>
+            <tr><th>#</th><th>Shove's prediction</th><th>My odds</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ring"><td colspan="4">The industry</td></tr>
+            <tr><td>1</td><td>OpenAI skips its IPO, waiting for two high-growth quarters rather than pricing below Anthropic's $1.6T</td><td><span class="odds likely">Likely</span></td><td>No CEO lists below his closest rival.</td></tr>
+            <tr><td>2</td><td>Jensen Huang is fired again, likely spring or summer</td><td><span class="odds long">Long shot</span></td><td>A board rarely ousts the same CEO twice in a year. Shove says it would not move Nvidia anyway.</td></tr>
+            <tr><td>3</td><td>One frontier lab goes all-in on enterprise problems over AGI and math prizes</td><td><span class="odds likely">Likely</span></td><td>Enterprise is where revenue is. The audience could not agree on which lab.</td></tr>
+            <tr><td>4</td><td>Hyperscalers start buying vertical AI apps (Harvey, Rogo) from Q1 as valuations compress</td><td><span class="odds likely">Likely</span></td><td>Cheap targets plus cash-rich buyers.</td></tr>
+            <tr class="ring"><td colspan="4">The enterprise market</td></tr>
+            <tr><td>5</td><td>Copilot gets bundled into Microsoft 365; Microsoft stops reporting seat counts</td><td><span class="odds likely">Likely</span></td><td>30M paid seats is single-digit % of the base, and 10K+ seat deals already get 50% off.</td></tr>
+            <tr><td>6</td><td>Accenture lays off 100,000 people in a single year</td><td><span class="odds long">Long shot</span></td><td>Direction right, size wrong. Expect the shrinkage to come through attrition.</td></tr>
+            <tr><td>7</td><td>The first $100M CMO pay package, for whoever rewires marketing with agents</td><td><span class="odds long">Long shot</span></td><td>Boards reserve that kind of package for CEOs.</td></tr>
+            <tr><td>8</td><td>States make consent to workplace surveillance the law</td><td><span class="odds likely">Likely</span></td><td>155 state AI workplace bills; one needs to pass.</td></tr>
+            <tr class="ring"><td colspan="4">The functional org</td></tr>
+            <tr><td>9</td><td>Agent-to-human hours becomes a real investor metric</td><td><span class="odds coin">Coin flip</span></td><td>Useful, but no one defines an agent hour the same way yet.</td></tr>
+            <tr><td>10</td><td>Citizen developers stay niche: 5% to 10% of orgs build</td><td><span class="odds likely">Likely</span></td><td>Most employees do not want to build, and employers should not want them to.</td></tr>
+            <tr class="ring"><td colspan="4">The human workforce</td></tr>
+            <tr><td>11</td><td>Entry-level workers thrive: AI coaches compress 2 to 3 years of learning into 6 months</td><td><span class="odds coin">Coin flip</span></td><td>True only where employers build the simulators.</td></tr>
+            <tr><td>12</td><td>The career ladder is rebuilt around managing agents</td><td><span class="odds likely">Likely</span></td><td>Fast at AI-native firms, slow everywhere else. The corner office stays.</td></tr>
+          </tbody>
+          </table>
+        </div>
+
+        <figure class="stat-fig">
+          <img class="slide-img" src="../images/issue22-frontier-realigns.webp" width="1600" height="900" loading="lazy" alt="Diagram of three moves: OpenAI delays its IPO, one frontier lab pivots from AGI to enterprise solutions, and hyperscalers acquire vertical apps such as Harvey and Rogo.">
+          <figcaption class="stat-cap">Predictions 1, 3 and 4, from my visual summary of the session.</figcaption>
+        </figure>
+
+        <figure class="stat-fig">
+          <div class="stat-cards">
+            <div class="stat-card"><div class="lbl">Accenture inference cap</div><div class="val">$29</div><div class="sub">per employee per month</div></div>
+            <div class="stat-card"><div class="lbl">Section's inference spend</div><div class="val">$1,000</div><div class="sub">per employee per month: 34x Accenture's cap (my arithmetic)</div></div>
+            <div class="stat-card"><div class="lbl">Agency fees</div><div class="val">19%</div><div class="sub">of marketing budgets; WPP has cut 11,000 roles since 2025</div></div>
+          </div>
+          <figcaption class="stat-cap">As stated by Shove; not independently verified.</figcaption>
+        </figure>
+
+        <p class="link-summary"><em>My brief comment:</em> the $29 vs $1,000 gap is the whole consulting prediction in one line. A firm that caps AI spend per person while selling that person's hours is protecting the old model. On Accenture and the CMO package, Shove has the direction right; I doubt the size and the timing.</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> three of these touch your 2027 budget directly. Expect Copilot to arrive bundled and plan your Microsoft renewal around it. Push consulting firms to price on outcomes, since their own staff are about to get cheaper to replace. And get ahead of surveillance consent: write down what your AI tools record about employees before a state law makes you. <em>The counterargument:</em> prediction lists reward bold calls, and a year from now most of these will be half true.</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://www.sectionai.com/events/live-events/an-ai-ceos-2027-predictions-for-executives" target="_blank" rel="noopener">Section: An AI CEO's 2027 Predictions for Executives (Greg Shove, recording)</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- ORG DESIGN & CHANGES, CURATED    -->
+    <!-- ================================ -->
+
+    <div class="section-divider" style="margin-top:2.5rem;">
+      <span class="section-label org">Org Design &amp; Changes, Curated</span>
+    </div>
+
+    <section id="agent-to-human-hours-the-new-headcount" data-topic="workplace-trends" data-tags="ceo cfo chro org-design agents" class="org-editorial">
+      <h2>This Week's Briefing</h2>
+      <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; color: var(--color-accent-org); margin-bottom: 0.6rem;">Agent-to-Human Hours Is the New Headcount. Run the Org on It.</h3>
+      <p style="font-style: italic; color: var(--color-text-muted); margin-bottom: 1rem;">Shove's bonus predictions are an org design memo: the CFO owns AI, functional leaders run it, builders replace champions, and people managers need their own roadmap.</p>
+    </section>
+
+    <section class="org-article">
+
+      <h3>TL;DR</h3>
+      <div class="tldr-block">
+        <p><strong>Measure the multiplier.</strong> Agent-to-human hours tells you how much agent work each person directs. Anthropic is at 6:1 overall.</p>
+        <p><strong>Move ownership.</strong> The CFO controls both the people and inference budgets, so the CFO becomes the de facto head of AI strategy. Functional leaders run it, not HR or a steering committee.</p>
+        <p><strong>Fund the few.</strong> Only 5% to 10% of employees will build. Put the money there.</p>
+      </div>
+
+      <h3>The benchmarks</h3>
+      <figure class="stat-fig">
+        <svg class="stat-chart" viewBox="0 0 640 300" role="img" aria-label="Agent-to-human hours: Anthropic research 19 to 1, Anthropic company-wide 6 to 1, Section top engineers 4 to 6 to 1, OpenAI research 3 to 1, Section target by June 2027 3 to 1, Section rest of staff 1.5 to 1, human only 1 to 1.">
+          <g font-family="Inter, sans-serif" font-size="12">
+            <text x="196" y="31" text-anchor="end" fill="#111827">Anthropic, research</text>
+            <rect x="206" y="16" width="380" height="22" rx="3" fill="#0d9488"/>
+            <text x="592" y="32" fill="#111827" font-weight="700">19:1</text>
+
+            <text x="196" y="69" text-anchor="end" fill="#111827">Anthropic, company-wide</text>
+            <rect x="206" y="54" width="120" height="22" rx="3" fill="#0d9488"/>
+            <text x="332" y="70" fill="#111827" font-weight="700">6:1</text>
+
+            <text x="196" y="107" text-anchor="end" fill="#111827">Section, top engineers</text>
+            <rect x="206" y="92" width="80" height="22" rx="3" fill="#2563eb"/>
+            <rect x="286" y="92" width="40" height="22" rx="3" fill="#2563eb" opacity="0.4"/>
+            <text x="332" y="108" fill="#111827" font-weight="700">4 to 6:1</text>
+
+            <text x="196" y="145" text-anchor="end" fill="#111827">OpenAI, research</text>
+            <rect x="206" y="130" width="60" height="22" rx="3" fill="#0d9488"/>
+            <text x="272" y="146" fill="#111827" font-weight="700">3:1</text>
+
+            <text x="196" y="183" text-anchor="end" fill="#111827">Section target, June 2027</text>
+            <rect x="206" y="168" width="60" height="22" rx="3" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="272" y="184" fill="#c2410c" font-weight="700">3:1 company-wide</text>
+
+            <text x="196" y="221" text-anchor="end" fill="#111827">Section, everyone else</text>
+            <rect x="206" y="206" width="30" height="22" rx="3" fill="#2563eb"/>
+            <text x="242" y="222" fill="#111827" font-weight="700">1.5:1</text>
+
+            <text x="196" y="259" text-anchor="end" fill="#111827">Human only</text>
+            <rect x="206" y="244" width="20" height="22" rx="3" fill="#9ca3af"/>
+            <text x="232" y="260" fill="#111827" font-weight="700">1:1</text>
+
+            <text x="206" y="292" fill="#6b7280" font-size="11">Agent hours per human hour (OpenAI figure is per workday)</text>
+          </g>
+        </svg>
+        <figcaption class="stat-cap">Ratios as stated by Shove; lab figures are not independently verified. Section's inference spend rose 20 to 25 times in 2026 and he expects another 3 to 5 times in 2027, which compounds to 60 to 125 times over two years (my arithmetic).</figcaption>
+      </figure>
+
+      <h3>Old default, 2027 default</h3>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+        <thead>
+          <tr><th></th><th>Old default</th><th>2027 default</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Who owns AI strategy</td><td>Central HR/IT steering committee, or a Chief People and AI Officer</td><td>CFO sets the budget; CMO, finance, supply chain leaders run it</td></tr>
+          <tr><td>Adoption metric</td><td>Seats licensed, spend capped per head</td><td>Agent-to-human hours</td></tr>
+          <tr><td>Enablement</td><td>Champions Program for everyone</td><td>Builders Program for the 5% to 10% who build</td></tr>
+          <tr><td>Inference spend</td><td>An IT line item</td><td>A named owner who optimizes it as usage spikes</td></tr>
+          <tr><td>People managers</td><td>Sponsors of the rollout</td><td>Owners of an agentic roadmap and a human reallocation roadmap</td></tr>
+          <tr><td>Next function to transform</td><td>Marketing</td><td>Finance</td></tr>
+          <tr><td>Entry-level ramp</td><td>2 to 3 years on the job</td><td>About 6 months with AI simulators and coaches</td></tr>
+        </tbody>
+        </table>
+      </div>
+
+      <figure class="stat-fig">
+        <img class="slide-img" src="../images/issue22-entry-level-compressor.webp" width="1600" height="900" loading="lazy" alt="Comparison of a 2 to 3 year traditional on-the-job learning bar with a 6 month bar for AI simulator and coach training, about an 80% time reduction.">
+        <figcaption class="stat-cap">The entry-level case: 2 to 3 years of on-the-job learning in about 6 months. From my visual summary of the session.</figcaption>
+      </figure>
+
+      <h3>What to do in Q1</h3>
+      <ol>
+        <li><strong>Hand the AI budget to the CFO, and the work to functional leaders.</strong> The CFO already holds both the people and inference lines. Shove's warning: people managers are "where transformation goes to die" unless each gets an agentic roadmap and a plan for where freed-up people go.</li>
+        <li><strong>Start measuring agent-to-human hours by team.</strong> Pick a target the way Section did (3:1 by end of June 2027) and publish it.</li>
+        <li><strong>Name one person to own inference spend.</strong> Costs spike as token use scales, and a cap per head (Accenture's $29) is the wrong control.</li>
+        <li><strong>Wind down the Champions Program; fund a Builders Program.</strong> Find the 5% to 10% who build and give them budget, access, and security review.</li>
+        <li><strong>Book agent maintenance.</strong> Thirty minutes, two to three times a month, on every builder's calendar.</li>
+      </ol>
+
+      <div class="callout">
+        The strongest counterargument: agent-to-human hours is the new lines of code. It counts input, and teams will inflate it with agents that run long and deliver little. Use it as a leading indicator of adoption, and keep a second metric for output per person so the ratio cannot be gamed into a vanity number.
+      </div>
+
+      <h3>The close: from anxiety to awe</h3>
+      <p>Shove ended with his father's WWII service, rebuilt by AI from more than 100 undigitized pages at the UK National Archives: a nursing orderly at 20, an officer by 22, a unit that waited four days off the Normandy beaches and then admitted 222 casualties in five days. The result is a book for his grandchildren. His advice for 2027: anxiety asks what AI will take, awe asks what it gives back, so point your AI at something you care about.</p>
+
+      <div class="source-list">
+        <strong>Sources:</strong>
+        <a href="https://www.sectionai.com/events/live-events/an-ai-ceos-2027-predictions-for-executives" target="_blank" rel="noopener">Section: An AI CEO's 2027 Predictions for Executives (Greg Shove, recording)</a> &middot;
+        <a href="https://www.sectionai.com/leader" target="_blank" rel="noopener">Section: Head of AI program (free executive workshop January 28)</a>
+      </div>
+
+    </section>
+
+
+
+    <!-- nav:tags:start -->
+    <div class="issue-tags"><p class="rail-label">Tagged</p><div class="card-tags"><a class="tag-chip role" href="../tags/ceo.html">CEO &amp; Board</a><a class="tag-chip role" href="../tags/chro.html">CHRO</a><a class="tag-chip role" href="../tags/cfo.html">CFO</a><a class="tag-chip role" href="../tags/cmo.html">CMO</a><a class="tag-chip role" href="../tags/legal-risk.html">Legal &amp; Risk</a><a class="tag-chip theme" href="../tags/org-design.html">Org Design</a><a class="tag-chip theme" href="../tags/agents.html">Agents</a><a class="tag-chip theme" href="../tags/ai-economics.html">AI Economics</a></div></div>
+    <!-- nav:tags:end -->
+    <!-- seo:toc:start -->
+    <section class="issue-articles">
+      <h2>Standalone articles from this issue</h2>
+      <ul>
+        <li><a href="../articles/2026-in-review-ai-in-ten-numbers.html">2026 in Ten Numbers: The Year AI Started Moving Markets</a></li>
+        <li><a href="../articles/ai-ceo-12-predictions-for-2027-scored.html">Twelve AI Predictions for 2027, With My Odds</a></li>
+        <li><a href="../articles/agent-to-human-hours-the-new-headcount.html">Agent-to-Human Hours Is the New Headcount. Run the Org on It.</a></li>
+      </ul>
+      <p>Written by <a href="/about/" rel="author">Will Zheng</a>.</p>
+    </section>
+    <!-- seo:toc:end -->
+
+        <!-- Issue Navigation -->
+    <nav class="issue-nav">
+      <a href="2026-12-19.html">&larr; Previous Issue</a>
+      <span></span>
+    </nav>
+
+
+    <!-- Subscribe -->
+    <section class="subscribe compact" id="subscribe">
+      <h2>Get the newsletter in your inbox</h2>
+      <p>A weekly, curated digest on AI and organizational design.</p>
+      <form class="subscribe-form" data-subscribe novalidate>
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="company" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="subscribe-msg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="../privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+

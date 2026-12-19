@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Issue #22: An AI CEO's 12 Predictions for 2027, Scored. Plus an Org Briefing: Agent-to-Human Hours Is the New Headcount.</title>
+      <link>https://purplepai.com/insights/issues/2026-12-20.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-20.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Section CEO Greg Shove's 2026 in ten numbers and his twelve AI predictions for 2027, each with my odds. Org briefing: agent-to-human hours replaces seat counts, the CFO becomes head of AI, and Builders Programs replace Champions.</description>
+    </item>
     <item>
       <title>Issue #21: GPT-6.3 Astra: Fable's Price Tag, a Fraction of the Cost per Task, and Viral Video Demos That Are Half Right. Plus an Org Briefing: The Revenue Moved After the Sale.</title>
       <link>https://purplepai.com/insights/issues/2026-12-19.html</link>
