@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Issue #21: GPT-6.3 Astra's Real Cost, and the GTM Org After the Sale</title>
+  <meta name="description" content="GPT-6.3 Astra lists at Fable 5.2's price, but OpenAI's benchmarks put its cost per task at a fraction: a comparison table, plus its native audio and video understanding in a 28-second demo. Org briefing: consumption pricing and FDEs move revenue after the sale, and the GTM org has to follow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .source-list { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-border); }
+    .source-list strong { color: var(--color-text); }
+    .source-list a { margin-right: 0.5rem; }
+
+    .strategic-read { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent); border-radius: 6px; padding: 0.75rem 1.1rem; margin: 0.75rem 0 0; font-size: 0.92rem; }
+    .strategic-read strong { color: var(--color-accent); }
+
+    .tldr-block { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent-org); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tldr-block p { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .tldr-block p:last-child { margin-bottom: 0; }
+
+    /* Stat cards + chart figure */
+    .stat-fig { margin: 1.75rem 0 0.5rem; }
+    .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--color-text-muted); font-weight: 600; }
+    .stat-card .val { font-size: 1.9rem; font-weight: 800; color: var(--color-text); line-height: 1.1; margin: 2px 0; }
+    .stat-card .sub { font-size: 0.72rem; color: var(--color-text-muted); }
+    .stat-chart { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; padding: 8px; }
+    .stat-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 600px) { .stat-cards { grid-template-columns: 1fr; } .stat-card .val { font-size: 1.6rem; } }
+
+
+    .plain-list { margin: 0.25rem 0 1rem 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--color-text); }
+    .plain-list li { margin-bottom: 0.45rem; }
+
+    .clip-fig { margin: 1.25rem 0 1rem; }
+    .clip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .clip-grid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-alt); }
+    .clip-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+    @media (max-width: 600px) { .clip-grid { grid-template-columns: 1fr; } }
+
+    .cmp-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .cmp-table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.5; }
+    .cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-border); }
+    .cmp-table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); border-bottom: 2px solid var(--color-border); }
+    .cmp-table thead th:last-child { color: var(--color-accent-org); }
+    .cmp-table tbody td:first-child { font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+
+    .org-article ol { margin: 0 0 1rem 1.25rem; line-height: 1.8; }
+    .org-article ol li { margin-bottom: 0.6rem; }
+  </style>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://purplepai.com/insights/issues/2026-12-19.html">
+  <meta property="og:site_name" content="AI &amp; Org, Curated">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://purplepai.com/insights/issues/2026-12-19.html">
+  <meta property="og:title" content="Issue #21: GPT-6.3 Astra's Real Cost, and the GTM Org After the Sale">
+  <meta property="og:description" content="GPT-6.3 Astra lists at Fable 5.2's price, but OpenAI's benchmarks put its cost per task at a fraction: a comparison table, plus its native audio and video understanding in a 28-second demo. Org briefing: consumption pricing and FDEs move revenue after the sale, and the GTM org has to follow.">
+  <meta property="og:image" content="https://purplepai.com/insights/images/og-insights.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Will Zheng">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Issue #21: GPT-6.3 Astra: Fable's Price Tag, a Fraction of the Cost per Task, and a Model That Watches Video.…","description":"GPT-6.3 Astra lists at Fable 5.2's price, but OpenAI's benchmarks put its cost per task at a fraction: a comparison table, plus its native audio and video understanding in a 28-second demo. Org briefing: consumption pricing and FDEs move revenue after the sale, and the GTM org has to follow.","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","@id":"https://purplepai.com/about/#will-zheng","name":"Will Zheng","url":"https://purplepai.com/about/","sameAs":["https://www.linkedin.com/in/weihuazheng/"]},"publisher":{"@type":"Organization","@id":"https://purplepai.com/#organization","name":"PurplePAI","url":"https://purplepai.com/","logo":{"@type":"ImageObject","url":"https://purplepai.com/apple-touch-icon.png"}},"image":"https://purplepai.com/insights/images/og-insights.png","mainEntityOfPage":"https://purplepai.com/insights/issues/2026-12-19.html","isPartOf":{"@type":"Blog","@id":"https://purplepai.com/insights/#blog","name":"AI & Org, Curated","url":"https://purplepai.com/insights/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://purplepai.com/insights/"},{"@type":"ListItem","position":2,"name":"Issue #21","item":"https://purplepai.com/insights/issues/2026-12-19.html"}]}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="../index.html">Issues</a>
+        <a href="../about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Issue Header -->
+    <div class="issue-header">
+      <div class="issue-meta">
+        <span class="issue-number">Issue #21</span>
+        <span>December 19, 2026</span>
+      </div>
+      <h1>GPT-6.3 Astra: Fable's Price Tag, a Fraction of the Cost per Task, and a Model That Watches Video. Plus an Org Briefing: The Revenue Moved After the Sale.</h1>
+    </div>
+
+    <!-- Editorial -->
+    <section class="editorial">
+      <h2>Editor's Take</h2>
+      <p>One idea runs through this issue: the list price has stopped telling you what something costs. OpenAI's GPT-6.3 Astra carries the same per-token price as Anthropic's most expensive model, yet on OpenAI's own numbers it finishes some jobs at a tenth of the cost. Buyers who compare rate cards will pick the wrong model.</p>
+      <p>The same shift is happening to the companies selling AI. When customers pay for usage instead of seats, revenue gets earned after the contract is signed, and the people who make usage happen (forward deployed engineers, customer success, RevOps) become the revenue org. The Org briefing combines two ICONIQ reports on what that does to the GTM org chart. Issue #20 promised roles and hiring next; that piece moves to the next issue.</p>
+    </section>
+
+    <!-- Curated Links -->
+    <section class="curated-links">
+      <h2>This Week's Stories</h2>
+
+      <!-- 1. Astra cost -->
+      <article class="link-item" id="gpt-6-3-astra-cost-per-task-vs-list-price" data-topic="ai-news" data-tags="cto cfo ai-economics agents">
+        <div class="link-item-header">
+          <h3>GPT-6.3 Astra Costs the Same as Fable Per Token. Per Task, It Is Far Cheaper.</h3>
+          <span class="source-badge">OpenAI</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>OpenAI released GPT-6.3 Astra on December 11.</strong> It is rolling out to ChatGPT Plus, Pro, Business, Edu and Enterprise and to Codex, with three times the usage limits of GPT-6.2 Astra on Plus, Pro and Business. In the API it lists at $8 per million input tokens and $40 per million output, unchanged from 6.2, with a 1.05M-token context window and serving OpenAI says is 25% faster. A new persistent mode lets it work on one task in Codex or the Responses API for hours, "sometimes for more than a day."</p>
+        <p class="link-summary"><strong>The rate card matches Anthropic's Claude Fable 5.2 and is double Claude Opus 5.5.</strong> The interesting number is cost per task, where OpenAI's launch benchmarks show Astra using far fewer tokens to finish the same work. On Terminal-Bench 4.1, Fable costs about 11 times as much per task for a lower score (my arithmetic). Google's Gemini 4 Neon is the cheap option at $3 and $15, and it wins on cost in some evaluations.</p>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+          <thead>
+            <tr><th>Model</th><th>Input / output, per 1M tokens</th><th>Cached input</th><th>Terminal-Bench 4.1: score (cost per task)</th><th>Vals Index v2.3: score (cost per task)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>GPT-6.3 Astra</strong></td><td>$8 / $40</td><td>$0.40</td><td><strong>67.3% ($4.40)</strong></td><td>71.7% ($15.94)</td></tr>
+            <tr><td>Claude Fable 5.2</td><td>$8 / $40</td><td>$0.20</td><td>65.8% ($49.98)</td><td>70.4% ($17.93)</td></tr>
+            <tr><td>Claude Opus 5.5</td><td>$4 / $20</td><td>$0.20</td><td>65.8% ($14.30)</td><td>68.6% ($24.93)</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>$3 / $15</td><td>$0.15</td><td>61.2% ($5.82)</td><td><strong>69.8% ($7.36)</strong></td></tr>
+          </tbody>
+          </table>
+        </div>
+        <p class="stat-cap">List prices from each vendor's pricing page. Benchmark scores and cost per task are OpenAI-reported launch figures, compiled by Yotta Labs; they have not been independently verified. Fable leads Artificial Analysis's Intelligence Index on the same chart (64.8 vs Astra's 64.0), at $26.54 per task vs $6.13.</p>
+
+        <p class="link-summary"><strong>Watch the long-context line.</strong> Above 272,000 input tokens, OpenAI bills the entire request at $16 input and $60 output. Anthropic charges its standard rate across the full 1M window. For long-document and large-codebase work, Astra's effective price can be 1.5 to 2 times its list.</p>
+
+        <p class="link-summary"><em>My brief comment:</em> price per token is going the way of price per seat. A model that thinks less to reach the same answer is cheaper even at a higher rate, and the spread between models on the same task (11x here) is far larger than the spread between their rate cards (2.7x from Neon to Astra on output).</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> run your own top three workloads through two or three models and measure cost per completed task, retries included. Route by task: Astra where its token efficiency shows up (agentic coding, terminal work), Neon for high-volume work where it is good enough, and check whether your prompts cross 272K before you sign up for OpenAI's long-context rates. <em>The counterargument:</em> these are OpenAI's numbers, chosen by OpenAI, and one early user on OpenAI's forum ranked 6.3 behind 6.2 on speed and token cost (a single report, unverified).</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI: Introducing GPT-6.3 Astra</a> &middot;
+          <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener">OpenAI: GPT-6.3 Astra model page and pricing</a> &middot;
+          <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic: Pricing</a> &middot;
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener">Google: Introducing Gemini 4 Neon</a> &middot;
+          <a href="https://www.yottalabs.ai/post/gpt-6-3-astra-release-date-pricing-benchmarks" target="_blank" rel="noopener">Yotta Labs: GPT-6.3 Astra pricing and benchmarks</a> &middot;
+          <a href="https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732" target="_blank" rel="noopener">OpenAI developer forum</a>
+        </div>
+      </article>
+
+      <!-- 2. Astra multimodal -->
+      <article class="link-item" id="gpt-6-3-astra-native-audio-and-video-understanding" data-topic="ai-news" data-tags="cto cmo tools-hacks">
+        <div class="link-item-header">
+          <h3>Astra Can Hear and Watch. The Tennis Demo Shows What That Means.</h3>
+          <span class="source-badge">OpenAI</span>
+          <span class="category-tag industry">Industry</span>
+        </div>
+        <p class="link-summary"><strong>Audio and video are now native inputs.</strong> Astra takes sound as tokens, so it hears tone and background noise instead of reading a transcript. For video, it encodes frames together using fewer tokens and can go back to a few seconds at a higher frame rate when it needs detail. In OpenAI's 28-second demo below, it watches an AI-generated tennis rally, uses the sound of each hit and the ball's motion to estimate its path in 3D, draws a trail, and renders the point from overhead and from a new angle.</p>
+
+        <figure class="stat-fig">
+          <video controls muted playsinline preload="metadata" src="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/tennis-rally.e656b2fd.mp4" style="width:100%; aspect-ratio:16/9; border-radius:8px; background:#000;"></video>
+          <figcaption class="stat-cap">"Reconstructing a tennis rally" (0:28). Video: OpenAI, from its GPT-6.3 Astra announcement, played from OpenAI's site. More demos there: <a href="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/b6781a03-8322-4fd7-a9bd-4f91a7b61674.80652825.mp4" target="_blank" rel="noopener">turning a 3D model into a technical drawing</a> (0:17) and <a href="https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/aa1b62eb-52d1-49a4-b9d2-b2fff24cc72c.ec1f09a0.mp4" target="_blank" rel="noopener">editing a video to a storyboard</a> (1:00).</figcaption>
+        </figure>
+
+        <p class="link-summary"><strong>The early customer uses are review work.</strong> Adobe is testing it on lip sync and on attributing speech to the right speaker. Fin, a language-learning company, says it matched human judges on 204 of 215 pronunciation clips, about 95% (my arithmetic). LiveKit uses it to evaluate voice agents on the audio itself, catching problems a transcript hides. In the API, output is still text only; the video-editing demo implies Astra directing tools, and OpenAI does not say how it was produced.</p>
+
+        <p class="link-summary"><em>My brief comment:</em> the near-term value is review: a model that can watch the recording. Every company has hours of calls, demos, and training video nobody reviews. That review is now cheap enough to do on all of it.</p>
+
+        <div class="strategic-read"><strong>Strategic read:</strong> pick one review job done by sampling today (sales call QA, support call compliance, brand checks on video ads) and test Astra on the full set rather than a sample. Measure agreement with your best human reviewer before you trust it, as Fin did. <em>The counterargument:</em> launch demos are chosen to work, and the tennis clip is AI-generated footage with clean sound and a fixed camera, the easy case. Real call recordings and phone video are messier.</div>
+
+        <div class="source-list">
+          <strong>Sources:</strong>
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI: Introducing GPT-6.3 Astra</a> &middot;
+          <a href="https://www.cined.com/openai-gpt-6-3-astra-video-audio-understanding-storyboard-editing/" target="_blank" rel="noopener">CineD: GPT-6.3 Astra video and audio understanding</a> &middot;
+          <a href="https://deploymentsafety.openai.com/gpt-6-3-astra" target="_blank" rel="noopener">OpenAI: GPT-6.3 Astra system card</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- ORG DESIGN & CHANGES, CURATED    -->
+    <!-- ================================ -->
+
+    <div class="section-divider" style="margin-top:2.5rem;">
+      <span class="section-label org">Org Design &amp; Changes, Curated</span>
+    </div>
+
+    <section id="the-revenue-moved-after-the-sale-fdes-and-consumption-pricing" data-topic="workplace-trends" data-tags="ceo cfo cmo org-design ai-economics" class="org-editorial">
+      <h2>This Week's Briefing</h2>
+      <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; color: var(--color-accent-org); margin-bottom: 0.6rem;">The Revenue Moved After the Sale. The GTM Org Has to Follow.</h3>
+      <p style="font-style: italic; color: var(--color-text-muted); margin-bottom: 1rem;">Consumption pricing means revenue is earned in deployment, after the signature. Forward deployed engineers, customer success, and RevOps are becoming the revenue org, and most companies have not redrawn the chart.</p>
+    </section>
+
+    <section class="org-article">
+
+      <h3>TL;DR</h3>
+      <div class="tldr-block">
+        <p><strong>Pricing moved first.</strong> Roughly half of AI builders now use hybrid pricing, and 30% set sales quotas on forecasted consumption, up 10 points.</p>
+        <p><strong>Deployment became a GTM role.</strong> 37% of AI builders employ forward deployed engineers (FDEs), and half plan to make them a permanent part of GTM.</p>
+        <p><strong>The org chart is lagging.</strong> The companies furthest along run GTM 20% to 30% leaner, move customer success under sales, and put RevOps under finance.</p>
+      </div>
+
+      <h3>Why consumption breaks the seat-era org</h3>
+      <p>Under seat pricing, the contract was the revenue. Under consumption, the contract is permission to earn it. ICONIQ's November piece on consumption pricing shows the strain: AI-native companies run gross margins about 15 points below peers (56% vs 70% under $100M ARR), so every unit of usage has to be worth serving. Glean's CFO says he spends most of his week on pricing. Attribution tops out around 70% fidelity, and an engineering fix that makes the product more efficient can wipe out forecast usage revenue. Snowflake's Chris Degnan puts the rule plainly: earn the right to pay on consumption once you can measure it.</p>
+
+      <h3>The FDE is the new account executive</h3>
+      <p>ICONIQ's FDE report finds 38% of companies run FDEs as a revenue engine and 24% as product intelligence. Pricing is unsettled: 30% bundle FDE time into the contract, 29% charge a separate services fee, and 25% mix the two. Examples range from a $40,000 to $45,000 annual contract with one FDE week included to a $500,000 six-month pilot with a 10x impact requirement. Pay is tied to the customer staying: 65% of FDEs get variable pay, on average a 73/27 split, linked to retention and renewal. ElevenLabs grew its FDE team from 12 to more than 60 in under a year and pulls FDEs back once a problem can be solved out of the box. The big platforms are building the same muscle at scale: OpenAI's deployment company is backed by $4B+, Microsoft has committed $2.5B and 6,000 people.</p>
+
+      <h3>Seat-era GTM, usage-era GTM</h3>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+        <thead>
+          <tr><th></th><th>Seat-era GTM</th><th>Usage-era GTM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Where revenue is earned</td><td>At signature</td><td>In deployment, month by month</td></tr>
+          <tr><td>Quota basis</td><td>Contract value</td><td>Commit plus forecasted consumption, moving to net retention</td></tr>
+          <tr><td>Expansion owner</td><td>Account management or CS</td><td>The AE, who owns new logo and expansion</td></tr>
+          <tr><td>Customer success reports to</td><td>A separate CS leader</td><td>Sales</td></tr>
+          <tr><td>RevOps reports to</td><td>Sales</td><td>Finance (data and reporting take ~30% of its time)</td></tr>
+          <tr><td>Deployment</td><td>Professional services, a cost center</td><td>FDEs with retention-linked variable pay</td></tr>
+          <tr><td>Productivity gauge</td><td>Headcount per quota</td><td>$640K vs $370K net new ARR per GTM FTE at high AI adopters</td></tr>
+        </tbody>
+        </table>
+      </div>
+
+      <h3>The org design that follows</h3>
+      <ol>
+        <li><strong>Move to consumption comp in two steps.</strong> Pay on commits now and shift weight to consumption only when you can attribute usage to an account with confidence. Until then, a consumption quota rewards luck.</li>
+        <li><strong>Formalize FDEs when customer requests split your engineers.</strong> ICONIQ's test: the same requests distract some engineers and energize others. Put the energized ones in a named team with retention-linked pay, and decide on purpose whether they sit in engineering (Ramp's choice) or GTM (Anthropic's).</li>
+        <li><strong>Give each FDE engagement an exit.</strong> Every bespoke build either becomes product or gets retired, on a date. ElevenLabs' pull-back rule is the model.</li>
+        <li><strong>Move RevOps toward finance.</strong> When revenue is a usage forecast, the forecast is a finance problem. Pair it with a standing review of how engineering efficiency changes affect usage revenue, so a performance fix never surprises the plan.</li>
+      </ol>
+
+      <div class="callout">
+        The strongest counterargument: the FDE is a new label for "the product isn't ready." Every custom deployment is future technical debt, and services-heavy revenue has never earned software multiples. That is the right risk, and it is why the exit rule matters. It argues for treating FDE work as research that feeds the roadmap, with a sunset on each engagement. It does not argue for skipping deployment when customers will not get value without it.
+      </div>
+
+      <div class="source-list">
+        <strong>Sources:</strong>
+        <a href="https://www.iconiq.com/growth/insights/consumption-pricing-changed-how-customers-pay-has-it-changed-how-you-operate" target="_blank" rel="noopener">ICONIQ: Consumption pricing changed how customers pay. Has it changed how you operate?</a> &middot;
+        <a href="https://www.iconiq.com/growth/reports/the-fde-advantage-turning-deployment-into-compounding-value" target="_blank" rel="noopener">ICONIQ: The FDE Advantage</a> &middot;
+        <a href="https://www.iconiq.com/growth/reports/gtm-org-structure-ai-2026" target="_blank" rel="noopener">ICONIQ: Building the Modern GTM Org</a> &middot;
+        <a href="https://www.iconiq.com/growth/reports/the-new-operating-model-for-talent" target="_blank" rel="noopener">ICONIQ: The New Operating Model for Talent</a>
+      </div>
+
+    </section>
+
+
+    <!-- nav:tags:start -->
+    <div class="issue-tags"><p class="rail-label">Tagged</p><div class="card-tags"><a class="tag-chip role" href="../tags/ceo.html">CEO &amp; Board</a><a class="tag-chip role" href="../tags/cfo.html">CFO</a><a class="tag-chip role" href="../tags/cto.html">CTO / CIO</a><a class="tag-chip role" href="../tags/cmo.html">CMO</a><a class="tag-chip theme" href="../tags/org-design.html">Org Design</a><a class="tag-chip theme" href="../tags/tools-hacks.html">AI Tools &amp; Hacks</a><a class="tag-chip theme" href="../tags/agents.html">Agents</a><a class="tag-chip theme" href="../tags/ai-economics.html">AI Economics</a></div></div>
+    <!-- nav:tags:end -->
+    <!-- seo:toc:start -->
+    <section class="issue-articles">
+      <h2>Standalone articles from this issue</h2>
+      <ul>
+        <li><a href="../articles/gpt-6-3-astra-cost-per-task-vs-list-price.html">GPT-6.3 Astra Costs the Same as Fable Per Token. Per Task, It Is Far Cheaper.</a></li>
+        <li><a href="../articles/gpt-6-3-astra-native-audio-and-video-understanding.html">Astra Can Hear and Watch. The Tennis Demo Shows What That Means.</a></li>
+        <li><a href="../articles/the-revenue-moved-after-the-sale-fdes-and-consumption-pricing.html">The Revenue Moved After the Sale. The GTM Org Has to Follow.</a></li>
+      </ul>
+      <p>Written by <a href="/about/" rel="author">Will Zheng</a>.</p>
+    </section>
+    <!-- seo:toc:end -->
+
+        <!-- Issue Navigation -->
+    <nav class="issue-nav">
+      <a href="2026-12-13.html">&larr; Previous Issue</a>
+      <span></span>
+    </nav>
+
+
+    <!-- Subscribe -->
+    <section class="subscribe compact" id="subscribe">
+      <h2>Get the newsletter in your inbox</h2>
+      <p>A weekly, curated digest on AI and organizational design.</p>
+      <form class="subscribe-form" data-subscribe novalidate>
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="company" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="subscribe-msg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="../privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+

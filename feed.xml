@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Issue #21: GPT-6.3 Astra: Fable's Price Tag, a Fraction of the Cost per Task, and a Model That Watches Video. Plus an Org Briefing: The Revenue Moved After the Sale.</title>
+      <link>https://purplepai.com/insights/issues/2026-12-19.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-19.html</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+      <description>GPT-6.3 Astra lists at Fable 5.2's price, but OpenAI's benchmarks put its cost per task at a fraction: a comparison table, plus its native audio and video understanding in a 28-second demo. Org briefing: consumption pricing and FDEs move revenue after the sale, and the GTM org has to follow.</description>
+    </item>
     <item>
       <title>Issue #20: The Great Sorting, Boards Want AI Unit Economics, and an Org Briefing: 70% of Employees Use AI Daily. The Org Chart Hasn't Noticed.</title>
       <link>https://purplepai.com/insights/issues/2026-12-13.html</link>
