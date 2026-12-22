@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Issue #23: Cut M&amp;A Legal Fees with AI, in 11 Slides</title>
+  <meta name="description" content="By one estimate, a third of an outside M&amp;A legal bill is project management. Eleven slides on which deal work goes to AI, what stays with people, and where AI drafting raises the bill. With a 96-second audio overview.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .source-list { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-border); }
+    .source-list strong { color: var(--color-text); }
+    .source-list a { margin-right: 0.5rem; }
+
+    .strategic-read { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent); border-radius: 6px; padding: 0.75rem 1.1rem; margin: 0.75rem 0 0; font-size: 0.92rem; }
+    .strategic-read strong { color: var(--color-accent); }
+
+    .tldr-block { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent-org); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tldr-block p { font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .tldr-block p:last-child { margin-bottom: 0; }
+
+    /* Stat cards + chart figure */
+    .stat-fig { margin: 1.75rem 0 0.5rem; }
+    .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; }
+    .stat-card .lbl { font-size: 0.78rem; color: var(--color-text-muted); font-weight: 600; }
+    .stat-card .val { font-size: 1.9rem; font-weight: 800; color: var(--color-text); line-height: 1.1; margin: 2px 0; }
+    .stat-card .sub { font-size: 0.72rem; color: var(--color-text-muted); }
+    .stat-chart { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: #fff; padding: 8px; }
+    .stat-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 600px) { .stat-cards { grid-template-columns: 1fr; } .stat-card .val { font-size: 1.6rem; } }
+
+
+    .plain-list { margin: 0.25rem 0 1rem 1.25rem; font-size: 0.95rem; line-height: 1.7; color: var(--color-text); }
+    .plain-list li { margin-bottom: 0.45rem; }
+
+    .clip-fig { margin: 1.25rem 0 1rem; }
+    .clip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .clip-grid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-alt); }
+    .clip-cap { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px; line-height: 1.4; }
+    @media (max-width: 600px) { .clip-grid { grid-template-columns: 1fr; } }
+
+    .cmp-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .cmp-table { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.5; }
+    .cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-border); }
+    .cmp-table thead th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); border-bottom: 2px solid var(--color-border); }
+    .cmp-table thead th:last-child { color: var(--color-accent-org); }
+    .cmp-table tbody td:first-child { font-weight: 600; color: var(--color-text-muted); white-space: nowrap; }
+
+    .org-article ol { margin: 0 0 1rem 1.25rem; line-height: 1.8; }
+    .org-article ol li { margin-bottom: 0.6rem; }
+    .slide-img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 10px; }
+    .pred-table td:first-child { width: 1.5rem; }
+    .pred-table tr.ring td { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-accent-org); font-weight: 700; background: var(--color-bg-alt); padding-top: 0.45rem; padding-bottom: 0.45rem; }
+    .odds { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; color: #fff; }
+    .odds.likely { background: #0d9488; } .odds.coin { background: #d97706; } .odds.long { background: #9ca3af; }
+    .slide-link { display: block; }
+    .listen { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent-org); border-radius: 10px; padding: 1rem 1.25rem; margin: 1.25rem 0 0; scroll-margin-top: 5rem; }
+    .listen .listen-title { font-family: var(--font-sans); font-weight: 700; font-size: 1rem; margin: 0 0 0.6rem; color: var(--color-text); }
+    .listen audio { width: 100%; display: block; }
+    .listen .stat-cap { margin-bottom: 0; }
+    .stat-cards.four { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 600px) { .stat-cards.four { grid-template-columns: 1fr 1fr; } }
+    .risk-high { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: #b91c1c; }
+  </style>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://purplepai.com/insights/issues/2026-12-22.html">
+  <meta property="og:site_name" content="AI &amp; Org, Curated">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://purplepai.com/insights/issues/2026-12-22.html">
+  <meta property="og:title" content="Issue #23: Cut M&amp;A Legal Fees with AI, in 11 Slides">
+  <meta property="og:description" content="By one estimate, a third of an outside M&amp;A legal bill is project management. Eleven slides on which deal work goes to AI, what stays with people, and where AI drafting raises the bill. With a 96-second audio overview.">
+  <meta property="og:image" content="https://purplepai.com/insights/images/og-insights.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Will Zheng">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Issue #23: Cut M&A Legal Fees with AI: The Deal Team in 11 Slides, Plus a 96-Second Listen","description":"By one estimate, a third of an outside M&A legal bill is project management. Eleven slides on which deal work goes to AI, what stays with people, and where AI drafting raises the bill. With a 96-second audio overview.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","@id":"https://purplepai.com/about/#will-zheng","name":"Will Zheng","url":"https://purplepai.com/about/","sameAs":["https://www.linkedin.com/in/weihuazheng/"]},"publisher":{"@type":"Organization","@id":"https://purplepai.com/#organization","name":"PurplePAI","url":"https://purplepai.com/","logo":{"@type":"ImageObject","url":"https://purplepai.com/apple-touch-icon.png"}},"image":"https://purplepai.com/insights/images/og-insights.png","mainEntityOfPage":"https://purplepai.com/insights/issues/2026-12-22.html","isPartOf":{"@type":"Blog","@id":"https://purplepai.com/insights/#blog","name":"AI & Org, Curated","url":"https://purplepai.com/insights/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://purplepai.com/insights/"},{"@type":"ListItem","position":2,"name":"Issue #23","item":"https://purplepai.com/insights/issues/2026-12-22.html"}]}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="../index.html">Issues</a>
+        <a href="../about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Issue Header -->
+    <div class="issue-header">
+      <div class="issue-meta">
+        <span class="issue-number">Issue #23</span>
+        <span>December 22, 2026</span>
+      </div>
+      <h1>Cut M&amp;A Legal Fees with AI: The Deal Team in 11 Slides, Plus a 96-Second Listen</h1>
+      <p><a href="#listen">On the road? Listen instead (1:36)</a></p>
+    </div>
+
+    <!-- Editorial -->
+    <section class="editorial">
+      <h2>Editor's Take</h2>
+      <p>AI cuts M&amp;A legal fees when the buyer takes the project management back in house. Waiting for the law firm to pass its savings on has not worked: only 8% of 750 in-house leaders in an Axiom survey report tangible savings from law firms' AI use, while billed rates at the largest firms rose a record 9.7% in the first half of 2026.</p>
+      <p>The playbook comes from Anand Gandhi, an in-house deal lawyer, on <a href="https://www.youtube.com/watch?v=fuvMMLwJ2XE" target="_blank" rel="noopener">M&amp;A Science</a>. The slides carry it; tap any of them to enlarge. Roles and hiring, promised for this slot, moves to #24.</p>
+    </section>
+
+    <!-- ================================ -->
+    <!-- ORG DESIGN & CHANGES, CURATED    -->
+    <!-- ================================ -->
+
+    <div class="section-divider" style="margin-top:2.5rem;">
+      <span class="section-label org">Org Design &amp; Changes, Curated</span>
+    </div>
+
+    <section id="cut-ma-legal-fees-with-ai" data-topic="change-management" data-tags="legal-risk cfo ceo org-design ai-economics" class="org-editorial">
+      <h2>This Week's Briefing</h2>
+      <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; color: var(--color-accent-org); margin-bottom: 0.6rem;">Cut M&amp;A Legal Fees with AI: Stop Paying Lawyers to Manage the Project</h3>
+      <p style="font-style: italic; color: var(--color-text-muted); margin-bottom: 1rem;">AI organizes the deal, in-house experts judge it, and outside counsel is paid for drafting and negotiation.</p>
+      <div class="listen" id="listen">
+        <p class="listen-title">Listen: Cut M&amp;A Legal Fees with AI (1:36)</p>
+        <audio controls preload="metadata" src="../audio/issue23-cut-ma-legal-fees-with-ai.m4a">Your browser cannot play this audio. Use the download link below.</audio>
+        <p class="stat-cap"><a href="../audio/issue23-cut-ma-legal-fees-with-ai.m4a" download>Download for offline listening</a> (1.2 MB)</p>
+      </div>
+    </section>
+
+    <section class="org-article">
+
+      <h3>Where the money goes</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-inefficiency-legal-spend.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-inefficiency-legal-spend.webp" width="1600" height="900" loading="lazy" alt="Donut chart: 35% of outside legal spend is administrative and project management, 65% is core legal work and strategic risk management. AI replaces the lawyer as an overpriced project manager."></a>
+        <figcaption class="stat-cap">The 30% to 40% range and the 15 to 20 deals behind it come from the deck and are unverified. Use the chart: the text box says "the bulk" of fees, but 35% is about a third.</figcaption>
+      </figure>
+
+      <figure class="stat-fig">
+        <div class="stat-cards four">
+          <div class="stat-card"><div class="lbl">On a $500K legal bill</div><div class="val">$175K</div><div class="sub">is project management, at 35%</div></div>
+          <div class="stat-card"><div class="lbl">Target cut</div><div class="val">20%</div><div class="sub">or $100K, the deck's test for your firm</div></div>
+          <div class="stat-card"><div class="lbl">What that takes</div><div class="val">57%</div><div class="sub">of the project management removed</div></div>
+          <div class="stat-card"><div class="lbl">Seeing savings now</div><div class="val">8%</div><div class="sub">of in-house leaders, from firms' AI use</div></div>
+        </div>
+        <figcaption class="stat-cap">First three cards: my arithmetic on an illustrative bill. Last card: Axiom survey of 750 in-house leaders, December 2026. Axiom sells an alternative to law firms, so read it with that in mind.</figcaption>
+      </figure>
+
+      <h3>Who does what</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-judgment-boundary-line.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-judgment-boundary-line.webp" width="1600" height="900" loading="lazy" alt="The judgment boundary line. AI zone: collating data rooms, identifying change-of-control provisions, parsing amendment histories, generating status trackers. Human zone: accepting non-compete durations, evaluating county permit risks, assuming environmental liabilities, quantifying worst-case recourse."></a>
+        <figcaption class="stat-cap">AI prepares, organizes and compares. People make every decision that changes deal economics.</figcaption>
+      </figure>
+
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-task-allocation-matrix.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-task-allocation-matrix.webp" width="1600" height="900" loading="lazy" alt="Task allocation matrix across AI engine, corporate development, in-house counsel and outside counsel. AI handles diligence organization; AI and corporate development share subject-matter diligence; in-house counsel oversees legal diligence; in-house and outside counsel partners handle novel drafting, negotiation and creative structuring."></a>
+        <figcaption class="stat-cap">I would change one cell. "100% AI" on diligence organization still needs a person to sample the output, because a missed change-of-control clause is your loss.</figcaption>
+      </figure>
+
+
+      <h3>Stage 1: NDAs, LOIs, and the handoff</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-fast-track-ndas-lois.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-fast-track-ndas-lois.webp" width="1600" height="900" loading="lazy" alt="Stage 1, pre-diligence. NDAs become business-led with an AI spot-check for off-market terms. LOIs start from pre-approved templates, are benchmarked by AI against past deals, and get a light in-house review."></a>
+        <figcaption class="stat-cap">Watch the binding terms. Exclusivity and confidentiality in an LOI usually bind, so counsel should read those lines.</figcaption>
+      </figure>
+
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-diligence-handoff-funnel.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-diligence-handoff-funnel.webp" width="1600" height="900" loading="lazy" alt="Diligence handoff funnel. Three inputs go to in-house legal: the business case, the identified downside risks, and the process and leverage context."></a>
+        <figcaption class="stat-cap">The cheapest fix in the deck, and it needs no AI: tell Legal why you are buying, what worries you, and who else is bidding.</figcaption>
+      </figure>
+
+
+      <h3>Stage 2: Diligence</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-decentralized-diligence.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-decentralized-diligence.webp" width="1600" height="900" loading="lazy" alt="Stage 2, due diligence. HR, tax, operations and environmental experts each query the central data room with AI using 20-point yes or no questionnaires, then in-house legal reviews their reports for hidden liabilities."></a>
+        <figcaption class="stat-cap">This is the org change. Internal experts own their diligence, and Legal reviews the reports against the data room.</figcaption>
+      </figure>
+
+
+      <h3>Stage 3: Drafting and negotiation</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-drafting-trap.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-drafting-trap.webp" width="1600" height="900" loading="lazy" alt="Stage 3, the drafting trap. Having corporate development or AI draft a novel purchase agreement from scratch fails; starting from vetted internal templates and using AI to process markups against that baseline works."></a>
+        <figcaption class="stat-cap">Where AI raises the bill: a purchase agreement drafted from scratch costs more to repair than to write from your own form.</figcaption>
+      </figure>
+
+      <p><strong>Turn redlines into a decision table.</strong> Ask AI to fill these four columns for every markup that comes back:</p>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+        <thead>
+          <tr><th>Original position</th><th>Proposed position</th><th>Risk</th><th>Translation and counter</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="white-space:normal">Seller's indemnity capped at 10% of purchase price</td><td>Seller cuts the cap to 1%</td><td><span class="risk-high">High</span></td><td>Your maximum recovery for most breaches falls by 90%. Counter: give ground on a lesser point, such as the survival period, and hold the cap.</td></tr>
+        </tbody>
+        </table>
+      </div>
+      <p class="stat-cap">Columns from the deck; the example is mine and illustrative.</p>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-ai-friction-filter.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-ai-friction-filter.webp" width="1600" height="900" loading="lazy" alt="My Claude vs. your Claude. Two AIs trade heavy markups on inconsequential points. The friction filter is a direct human call: ask the other side to explain why a provision matters, and trade minor wins for core economic protections."></a>
+        <figcaption class="stat-cap">When both sides run AI, redlines multiply. Ask why a point matters, then pick up the phone.</figcaption>
+      </figure>
+
+
+      <h3>Stage 4: After close</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-post-close-cascade.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-post-close-cascade.webp" width="1600" height="900" loading="lazy" alt="Stage 4, the post-close cascade. Disclosure schedules feed an AI engine that produces an integration checklist, with each item tagged to an accountable team such as operations or facilities."></a>
+        <figcaption class="stat-cap">The disclosure schedules already hold your integration checklist. Give every line an owner.</figcaption>
+      </figure>
+
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-ai-deal-playbook.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-ai-deal-playbook.webp" width="1600" height="900" loading="lazy" alt="The AI deal playbook cycle: archive 30 or more closed deals, extract key terms, synthesize preferred positions and where the company historically caves, and deploy a playbook for future negotiations."></a>
+        <figcaption class="stat-cap">Your closed deals become your negotiating baseline. Check confidentiality terms before loading them into any AI tool.</figcaption>
+      </figure>
+
+
+      <h3>What it does to the law firm</h3>
+      <figure class="stat-fig">
+        <a class="slide-link" href="../images/issue23-k-shaped-legal-economy.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/issue23-k-shaped-legal-economy.webp" width="1600" height="900" loading="lazy" alt="The K-shaped legal economy. Strategic partner judgment rises in value at $2,000 or more an hour, while manual legal administration at $600 an hour trends toward zero."></a>
+        <figcaption class="stat-cap">The bottom line has yet to show up in the market: associate rates rose 7.9% on average in 2026, and some associates bill above $2,200 an hour (LexisNexis CounselLink).</figcaption>
+      </figure>
+
+
+      <h3>What to do on the next deal</h3>
+      <ol>
+        <li><strong>Audit your last few legal bills.</strong> Tag each line as judgment or project management, and get your own number in place of the 35%.</li>
+        <li><strong>Rewrite the engagement letter.</strong> Exclude data room collation, trackers and checklists, or fix the price.</li>
+        <li><strong>Name the internal diligence owners before the LOI is signed.</strong> Give each a 20-question list.</li>
+        <li><strong>Lock your templates.</strong> AI compares against them and never drafts around them.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>The strongest counterargument:</strong> the work moves, and so does the risk. HR and Operations have day jobs, a law firm carries malpractice insurance, and one missed liability can cost more than the whole legal bill. Start with a small deal and have counsel re-check a sample.
+      </div>
+
+      <div class="source-list">
+        <strong>Sources:</strong>
+        <a href="https://www.youtube.com/watch?v=fuvMMLwJ2XE" target="_blank" rel="noopener">M&amp;A Science: Cutting M&amp;A Legal Fees With AI: How an In-House Deal Lawyer Does It (Anand Gandhi, video)</a> &middot;
+        <a href="https://www.bestlawfirms.com/articles/law-firm-rates-2026-ai-cheaper-bills/8715" target="_blank" rel="noopener">Best Law Firms (Axiom survey, Am Law 100 rates): AI Was Supposed to Shrink Law Firm Bills. Instead, Rates Soared in 2026.</a> &middot;
+        <a href="https://www.lexisnexis.com/community/insights/legal/counsellink/b/counsellink/posts/outside-counsel-billing-rates-still-climbing-2026" target="_blank" rel="noopener">LexisNexis CounselLink: outside counsel billing rates, 2026</a>
+        <br>Slides are my visual summary of the M&amp;A Science video, made with Gemini Notebook. General information, not legal advice.
+      </div>
+
+    </section>
+
+    <!-- nav:tags:start -->
+    <div class="issue-tags"><p class="rail-label">Tagged</p><div class="card-tags"><a class="tag-chip role" href="../tags/ceo.html">CEO &amp; Board</a><a class="tag-chip role" href="../tags/cfo.html">CFO</a><a class="tag-chip role" href="../tags/legal-risk.html">Legal &amp; Risk</a><a class="tag-chip theme" href="../tags/org-design.html">Org Design</a><a class="tag-chip theme" href="../tags/ai-economics.html">AI Economics</a></div></div>
+    <!-- nav:tags:end -->
+    <!-- seo:toc:start -->
+    <section class="issue-articles">
+      <h2>Standalone articles from this issue</h2>
+      <ul>
+        <li><a href="../articles/cut-ma-legal-fees-with-ai.html">Cut M&amp;A Legal Fees with AI: Stop Paying Lawyers to Manage the Project</a></li>
+      </ul>
+      <p>Written by <a href="/about/" rel="author">Will Zheng</a>.</p>
+    </section>
+    <!-- seo:toc:end -->
+
+        <!-- Issue Navigation -->
+    <nav class="issue-nav">
+      <a href="2026-12-20.html">&larr; Previous Issue</a>
+      <span></span>
+    </nav>
+
+
+    <!-- Subscribe -->
+    <section class="subscribe compact" id="subscribe">
+      <h2>Get the newsletter in your inbox</h2>
+      <p>A weekly, curated digest on AI and organizational design.</p>
+      <form class="subscribe-form" data-subscribe novalidate>
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="company" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="subscribe-msg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="../privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+
