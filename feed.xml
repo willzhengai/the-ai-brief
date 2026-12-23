@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Issue #24: ChatGPT vs. Claude for Financial Services: One Bundles the Data, the Other Connects to Yours</title>
+      <link>https://purplepai.com/insights/issues/2026-12-23.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-23.html</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+      <description>ChatGPT for Financial Services includes the market data but needs its own plan and workspace. Claude connects to data you already license, on any paid plan. A side-by-side table, data access first, and a pilot to run now.</description>
+    </item>
     <item>
       <title>Issue #23: Cut M&amp;A Legal Fees with AI: The Deal Team in 11 Slides, Plus a 96-Second Listen</title>
       <link>https://purplepai.com/insights/issues/2026-12-22.html</link>
