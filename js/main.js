@@ -1,3 +1,12 @@
+// ===== Google Analytics (production only) =====
+// The script lives in the PurplePAI-Website repo and is served at purplepai.com/js/analytics.js.
+(function () {
+  if (!/^(www\.)?purplepai\.com$/.test(location.hostname)) return;
+  var s = document.createElement('script');
+  s.src = '/js/analytics.js';
+  document.head.appendChild(s);
+})();
+
 // ===== Search Filter =====
 (function () {
   const searchInput = document.getElementById('search-input');
@@ -71,6 +80,7 @@
         input.focus();
         return;
       }
+      var isBot = !!(form.company && form.company.value); // honeypot: the server accepts it but sends nothing
       button.disabled = true;
       show('Subscribing…', '');
       fetch(endpoint, {
@@ -82,6 +92,7 @@
         .then(function (res) {
           if (res.ok) {
             form.reset();
+            if (!isBot) document.dispatchEvent(new CustomEvent('purplepai:newsletter-subscribed'));
             show('Almost done: check your inbox and click the link to confirm your subscription.', 'ok');
           } else {
             show(res.d.error || 'Something went wrong. Please try again.', 'err');
