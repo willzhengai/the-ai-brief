@@ -49,7 +49,14 @@ function breadcrumbs(items) {
   };
 }
 
-function articleLd({ url, headline, description, iso, section }) {
+// The issue's own preview card (drawn by build-og.js), or undefined to use the generic image.
+function issueImage(issue) {
+  const rel = `images/og/${issue.file.replace(/\.html$/, '.png')}`;
+  if (fs.existsSync(path.join(ROOT, rel))) return `${SITE}/${rel}`;
+  console.warn(`warn: issues/${issue.file}: no preview image — using the generic one`);
+}
+
+function articleLd({ url, headline, description, iso, section, image = OG_IMAGE }) {
   return {
     '@type': 'Article',
     headline: truncate(headline, 110),
@@ -58,14 +65,14 @@ function articleLd({ url, headline, description, iso, section }) {
     dateModified: iso,
     author: AUTHOR,
     publisher: PUBLISHER,
-    image: OG_IMAGE,
+    image,
     mainEntityOfPage: url,
     isPartOf: BLOG,
     ...(section ? { articleSection: section } : {}),
   };
 }
 
-function headBlock({ url, title, description, type, ld }) {
+function headBlock({ url, title, description, type, ld, image = OG_IMAGE, imageAlt }) {
   const lines = [
     `<link rel="canonical" href="${url}">`,
     `<meta property="og:site_name" content="${escape(SITE_NAME)}">`,
@@ -73,7 +80,10 @@ function headBlock({ url, title, description, type, ld }) {
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:title" content="${escape(title)}">`,
     `<meta property="og:description" content="${escape(description)}">`,
-    `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:image" content="${image}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    ...(imageAlt ? [`<meta property="og:image:alt" content="${escape(imageAlt)}">`] : []),
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="author" content="Will Zheng">`,
     ...ld.map(jsonLd),
@@ -305,10 +315,13 @@ function main() {
   // Issue pages: head block plus the list of standalone articles.
   for (const { issue, pieces } of issues) {
     const rel = `issues/${issue.file}`;
+    const image = issueImage(issue);
     injectHead(rel, (page) => ({
       type: 'article',
+      image,
+      imageAlt: image && `${issue.number}: ${issue.title}`,
       ld: [
-        articleLd({ url: page.url, headline: `${issue.number}: ${issue.title}`, description: truncate(page.description, 300), iso: issue.iso }),
+        articleLd({ url: page.url, headline: `${issue.number}: ${issue.title}`, description: truncate(page.description, 300), iso: issue.iso, image }),
         breadcrumbs([['Insights', SITE + '/'], [issue.number, page.url]]),
       ],
     }));

@@ -96,6 +96,7 @@ Issue pages get an "In this issue" rail built in the browser by `js/main.js` fro
 - **Standalone articles.** Every tagged piece of 150 words or more gets its own page at `articles/<id>.html`, with a byline, breadcrumb, and links to related pieces. Shorter link blurbs stay inside their issue. The `id` is the URL, so do not change an `id` after publishing.
 - **Head tags.** A canonical URL (always `https://purplepai.com/insights/...`), Open Graph and Twitter tags, and JSON-LD are written into every page between `<!-- seo:start -->` and `<!-- seo:end -->`.
 - **Issue pages** get a list of their standalone articles above the issue nav, between `<!-- seo:toc:start -->` and `<!-- seo:toc:end -->`.
+- **Preview images** (`images/og/YYYY-MM-DD.png`): the card LinkedIn, X and others show when an issue is shared, with its number, date and headline. `npm run build` draws new or changed ones using the Chrome on your machine. Vercel has no Chrome, so **run the build locally and commit `images/og/` with each new issue**; otherwise that issue falls back to the generic image.
 - **Share buttons** (LinkedIn, X, Facebook, email, copy link, plus the phone's share menu on touch devices) go under the headline and at the end of every issue and article, between `seo:share` and `seo:share-end` markers on issue pages. They are plain links with no third-party scripts.
 - **`sitemap.xml`** lists every indexable page. `robots.txt` lives in the PurplePAI-Website repo, since it has to sit at the domain root, and points here.
 
