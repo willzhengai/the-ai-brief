@@ -289,3 +289,47 @@ function makePanel(panel, openers) {
   }
   update();
 })();
+
+// ===== Share buttons: copy link, and the phone's own share menu =====
+(function () {
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(field);
+      field.select();
+      var ok = document.execCommand('copy');
+      field.remove();
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  document.querySelectorAll('.share-bar').forEach(function (bar) {
+    var url = bar.getAttribute('data-share-url');
+    var title = bar.getAttribute('data-share-title');
+    var status = bar.querySelector('.share-status');
+    var copyBtn = bar.querySelector('[data-share-copy]');
+    var nativeBtn = bar.querySelector('[data-share-native]');
+    var timer;
+
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', function () {
+      copy(url).then(function () { return 'Link copied'; }, function () { return 'Copy failed. Use the address bar instead.'; })
+        .then(function (message) {
+          status.textContent = message;
+          clearTimeout(timer);
+          timer = setTimeout(function () { status.textContent = ''; }, 3000);
+        });
+    });
+
+    // Touch devices only: this is the route to Instagram, Messages, WhatsApp and the rest.
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      nativeBtn.hidden = false;
+      nativeBtn.addEventListener('click', function () {
+        navigator.share({ title: title, url: url }).catch(function () { /* closed without sharing */ });
+      });
+    }
+  });
+})();

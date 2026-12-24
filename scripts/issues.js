@@ -227,4 +227,4 @@ function issueFiles() {
     .reverse();
 }
 
-module.exports = { ROOT, ISSUES_DIR, TOPICS, TAGS, TAG_GROUPS, decode, escape, text, truncate, parseIssue, issueFiles };
+module.exports = { ROOT, ISSUES_DIR, TOPICS, TAGS, TAG_GROUPS, decode, escape, text, truncate, parseIssue, issueFiles, closeIndex };

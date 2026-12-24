@@ -4,6 +4,7 @@
 //   articles/<id>.html   one standalone page per tagged piece, so each topic has its own URL
 //   <head> block         canonical URL, Open Graph / Twitter tags and JSON-LD on every page
 //   issue pages          a list of that issue's standalone articles, above the issue nav
+//   share buttons        under the headline and at the end of every issue and article
 //   sitemap.xml          every indexable page
 //
 // Everything this script writes into an existing file sits between seo:* comment markers and
@@ -11,7 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ROOT, TOPICS, TAGS, decode, escape, text, truncate, parseIssue, issueFiles } = require('./issues');
+const { ROOT, TOPICS, TAGS, decode, escape, text, truncate, parseIssue, issueFiles, closeIndex } = require('./issues');
 
 const ORIGIN = 'https://purplepai.com';
 const SITE = ORIGIN + '/insights';
@@ -103,6 +104,34 @@ function injectHead(rel, build) {
   if (out !== html) fs.writeFileSync(file, out);
 }
 
+const ICONS = {
+  linkedin: '<path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/>',
+  x: '<path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+  facebook: '<path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>',
+  email: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 2 9 6 9-6"/>',
+  link: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  share: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
+};
+
+// Plain links, so no third-party script loads. main.js runs Copy link and the phone share menu,
+// which stay hidden without JavaScript. Instagram has no web share link; the phone menu covers it.
+function shareBar({ url, title, label, end }) {
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+  const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  const link = (name, text, href) => `<a class="share-btn" href="${escape(href)}" target="_blank" rel="noopener" aria-label="${text}" title="${text}">${icon(name)}</a>`;
+  return `<div class="share-bar${end ? ' share-end' : ''}" role="group" aria-label="${escape(label)}" data-share-url="${escape(url)}" data-share-title="${escape(title)}">
+      <span class="share-label">${escape(label)}</span>
+      ${link('linkedin', 'Share on LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`)}
+      ${link('x', 'Share on X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`)}
+      ${link('facebook', 'Share on Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`)}
+      <a class="share-btn" href="mailto:?subject=${t}&amp;body=${u}" aria-label="Share by email" title="Share by email">${icon('email')}</a>
+      <button type="button" class="share-btn" data-share-copy hidden aria-label="Copy link" title="Copy link">${icon('link')}</button>
+      <button type="button" class="share-btn" data-share-native hidden aria-label="More ways to share" title="More ways to share">${icon('share')}</button>
+      <span class="share-status" role="status" aria-live="polite"></span>
+    </div>`;
+}
+
 function articlePage({ issue, piece }, related) {
   const topic = topicByKey[piece.topic];
   const url = `${SITE}/articles/${piece.id}.html`;
@@ -175,9 +204,12 @@ ${issue.styles ? issue.styles + '\n' : ''}${head}</head>
       </nav>
       <h1>${escape(piece.title)}</h1>
       <p class="article-meta">By <a href="/about/" rel="author">Will Zheng</a> &middot; <time datetime="${issue.iso}">${escape(issue.date)}</time> &middot; From <a href="../issues/${issue.file}">${escape(issue.number)}</a></p>
+    ${shareBar({ url, title: piece.title, label: 'Share' })}
     </div>
 
     ${piece.body}
+
+    ${shareBar({ url, title: piece.title, label: 'Share this article', end: true })}
 
     <section class="issue-articles">
       <h2>More on ${escape(topic.label)}</h2>
@@ -229,6 +261,24 @@ ${items}
 `;
 }
 
+// Share buttons on an issue page: last thing in the header, and just above the issue nav.
+function injectShare(file, rel, issue) {
+  const html = fs.readFileSync(file, 'utf8');
+  const share = { url: `${SITE}/${rel}`, title: `${issue.number}: ${issue.title}` };
+  const block = (name, bar) => `    <!-- ${name}:start -->\n    ${bar}\n    <!-- ${name}:end -->\n`;
+  const top = replaceBlock(html, 'seo:share', block('seo:share', shareBar({ ...share, label: 'Share' })), (h) => {
+    const m = /<div class="issue-header[^"]*"[^>]*>/.exec(h);
+    const close = m ? closeIndex(h, 'div', m.index + m[0].length) : -1;
+    return close < 0 ? -1 : h.lastIndexOf('\n', close) + 1;
+  });
+  const out = top && replaceBlock(top, 'seo:share-end', block('seo:share-end', shareBar({ ...share, label: 'Share this issue', end: true })), (h) => {
+    const m = /[ \t]*(?:<!-- nav:tags:start -->|<!-- seo:toc:start -->|(?:<!-- Issue Navigation -->\s*)?<nav class="issue-nav">)/.exec(h);
+    return m ? m.index : -1;
+  });
+  if (!out) console.warn(`warn: ${rel}: no issue header or nav — share buttons skipped`);
+  else if (out !== html) fs.writeFileSync(file, out);
+}
+
 function main() {
   const entries = [];
   const issues = issueFiles().map((file) => {
@@ -240,11 +290,15 @@ function main() {
 
   // Standalone articles.
   const outDir = path.join(ROOT, 'articles');
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir);
+  // Replace files one by one. Deleting the folder makes OneDrive restore its older cloud copies.
+  fs.mkdirSync(outDir, { recursive: true });
+  const live = new Set(entries.map((e) => `${e.piece.id}.html`));
+  for (const f of fs.readdirSync(outDir)) if (f.endsWith('.html') && !live.has(f)) fs.rmSync(path.join(outDir, f));
   for (const entry of entries) {
     const related = entries.filter((e) => e.piece.topic === entry.piece.topic && e !== entry).slice(0, 4);
-    fs.writeFileSync(path.join(outDir, `${entry.piece.id}.html`), articlePage(entry, related));
+    const file = path.join(outDir, `${entry.piece.id}.html`);
+    fs.writeFileSync(file + '.tmp', articlePage(entry, related));
+    fs.renameSync(file + '.tmp', file);
   }
   console.log(`articles/ — ${entries.length} pages`);
 
@@ -258,8 +312,9 @@ function main() {
         breadcrumbs([['Insights', SITE + '/'], [issue.number, page.url]]),
       ],
     }));
-    if (!pieces.length) continue;
     const file = path.join(ROOT, rel);
+    injectShare(file, rel, issue);
+    if (!pieces.length) continue;
     const html = fs.readFileSync(file, 'utf8');
     const out = replaceBlock(html, 'seo:toc', issueToc(pieces), (h) => {
       const m = /[ \t]*(?:<!-- Issue Navigation -->\s*)?<nav class="issue-nav">/.exec(h);
