@@ -290,7 +290,7 @@ function makePanel(panel, openers) {
   update();
 })();
 
-// ===== Share buttons: copy link, and the phone's own share menu =====
+// ===== Share buttons: copy link, the phone's own share menu, and a GA `share` event for each =====
 (function () {
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
@@ -314,9 +314,27 @@ function makePanel(panel, openers) {
     var nativeBtn = bar.querySelector('[data-share-native]');
     var timer;
 
+    // Only once /js/analytics.js has started GA, so nothing is recorded on localhost or previews.
+    function track(method) {
+      if (!window.__purplepaiAnalytics || !window.dataLayer) return;
+      (function () { window.dataLayer.push(arguments); })('event', 'share', {
+        method: method,
+        content_type: bar.getAttribute('data-share-type'),
+        item_id: bar.getAttribute('data-share-id')
+      });
+    }
+
+    function onLink(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var link = e.target.closest('[data-share-method]');
+      if (link) track(link.getAttribute('data-share-method'));
+    }
+    bar.addEventListener('click', onLink);
+    bar.addEventListener('auxclick', onLink);
+
     copyBtn.hidden = false;
     copyBtn.addEventListener('click', function () {
-      copy(url).then(function () { return 'Link copied'; }, function () { return 'Copy failed. Use the address bar instead.'; })
+      copy(url).then(function () { track('copy_link'); return 'Link copied'; }, function () { return 'Copy failed. Use the address bar instead.'; })
         .then(function (message) {
           status.textContent = message;
           clearTimeout(timer);
@@ -328,7 +346,7 @@ function makePanel(panel, openers) {
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
       nativeBtn.hidden = false;
       nativeBtn.addEventListener('click', function () {
-        navigator.share({ title: title, url: url }).catch(function () { /* closed without sharing */ });
+        navigator.share({ title: title, url: url }).then(function () { track('phone_menu'); }, function () { /* closed without sharing */ });
       });
     }
   });

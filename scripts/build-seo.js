@@ -125,17 +125,23 @@ const ICONS = {
 
 // Plain links, so no third-party script loads. main.js runs Copy link and the phone share menu,
 // which stay hidden without JavaScript. Instagram has no web share link; the phone menu covers it.
-function shareBar({ url, title, label, end }) {
-  const u = encodeURIComponent(url);
+//
+// Links to a named network carry UTM tags so Google Analytics can credit the visit. Copy link and
+// the phone menu use the clean address: there is no telling where those end up. main.js sends GA a
+// `share` event for every button, using data-share-method, data-share-type and data-share-id.
+function shareBar({ url, title, label, end, type, id }) {
+  const u = (source, medium) => encodeURIComponent(`${url}?${new URLSearchParams({
+    utm_source: source, utm_medium: medium, utm_campaign: id, utm_content: 'share_button',
+  })}`);
   const t = encodeURIComponent(title);
   const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const link = (name, text, href) => `<a class="share-btn" href="${escape(href)}" target="_blank" rel="noopener" aria-label="${text}" title="${text}">${icon(name)}</a>`;
-  return `<div class="share-bar${end ? ' share-end' : ''}" role="group" aria-label="${escape(label)}" data-share-url="${escape(url)}" data-share-title="${escape(title)}">
+  const link = (name, text, href) => `<a class="share-btn" data-share-method="${name}" href="${escape(href)}" target="_blank" rel="noopener" aria-label="${text}" title="${text}">${icon(name)}</a>`;
+  return `<div class="share-bar${end ? ' share-end' : ''}" role="group" aria-label="${escape(label)}" data-share-url="${escape(url)}" data-share-title="${escape(title)}" data-share-type="${type}" data-share-id="${escape(id)}">
       <span class="share-label">${escape(label)}</span>
-      ${link('linkedin', 'Share on LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`)}
-      ${link('x', 'Share on X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`)}
-      ${link('facebook', 'Share on Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`)}
-      <a class="share-btn" href="mailto:?subject=${t}&amp;body=${u}" aria-label="Share by email" title="Share by email">${icon('email')}</a>
+      ${link('linkedin', 'Share on LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u('linkedin', 'social')}`)}
+      ${link('x', 'Share on X', `https://twitter.com/intent/tweet?url=${u('x', 'social')}&text=${t}`)}
+      ${link('facebook', 'Share on Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u('facebook', 'social')}`)}
+      <a class="share-btn" data-share-method="email" href="mailto:?subject=${t}&amp;body=${u('share_email', 'email')}" aria-label="Share by email" title="Share by email">${icon('email')}</a>
       <button type="button" class="share-btn" data-share-copy hidden aria-label="Copy link" title="Copy link">${icon('link')}</button>
       <button type="button" class="share-btn" data-share-native hidden aria-label="More ways to share" title="More ways to share">${icon('share')}</button>
       <span class="share-status" role="status" aria-live="polite"></span>
@@ -214,12 +220,12 @@ ${issue.styles ? issue.styles + '\n' : ''}${head}</head>
       </nav>
       <h1>${escape(piece.title)}</h1>
       <p class="article-meta">By <a href="/about/" rel="author">Will Zheng</a> &middot; <time datetime="${issue.iso}">${escape(issue.date)}</time> &middot; From <a href="../issues/${issue.file}">${escape(issue.number)}</a></p>
-    ${shareBar({ url, title: piece.title, label: 'Share' })}
+    ${shareBar({ url, title: piece.title, label: 'Share', type: 'article', id: piece.id })}
     </div>
 
     ${piece.body}
 
-    ${shareBar({ url, title: piece.title, label: 'Share this article', end: true })}
+    ${shareBar({ url, title: piece.title, label: 'Share this article', end: true, type: 'article', id: piece.id })}
 
     <section class="issue-articles">
       <h2>More on ${escape(topic.label)}</h2>
@@ -274,7 +280,8 @@ ${items}
 // Share buttons on an issue page: last thing in the header, and just above the issue nav.
 function injectShare(file, rel, issue) {
   const html = fs.readFileSync(file, 'utf8');
-  const share = { url: `${SITE}/${rel}`, title: `${issue.number}: ${issue.title}` };
+  const id = issue.number.toLowerCase().replace(/[^a-z0-9]+/g, '-'); // "Issue #24" -> issue-24
+  const share = { url: `${SITE}/${rel}`, title: `${issue.number}: ${issue.title}`, type: 'issue', id };
   const block = (name, bar) => `    <!-- ${name}:start -->\n    ${bar}\n    <!-- ${name}:end -->\n`;
   const top = replaceBlock(html, 'seo:share', block('seo:share', shareBar({ ...share, label: 'Share' })), (h) => {
     const m = /<div class="issue-header[^"]*"[^>]*>/.exec(h);
