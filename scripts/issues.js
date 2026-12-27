@@ -210,6 +210,8 @@ function parseIssue(file) {
       id,
       title: text(title || issue.number).replace(/^\d+\s*·\s*/, ''),
       summary: truncate(text(summary), 260),
+      // Optional wording for the social image (build-og.js); by default it is split from the title.
+      share: { hook: text(attr(attrs, 'data-share-hook') || ''), sub: text(attr(attrs, 'data-share-sub') || '') },
       body,
       // Short link blurbs stay inside their issue; a page of their own would be thin content.
       standalone: Boolean(id) && text(body).split(' ').length >= STANDALONE_MIN_WORDS,

@@ -49,11 +49,11 @@ function breadcrumbs(items) {
   };
 }
 
-// The issue's own preview card (drawn by build-og.js), or undefined to use the generic image.
-function issueImage(issue) {
-  const rel = `images/og/${issue.file.replace(/\.html$/, '.png')}`;
+// A page's own preview card (drawn by build-og.js), or undefined to use the generic image.
+function ownImage(page, png) {
+  const rel = `images/og/${png}`;
   if (fs.existsSync(path.join(ROOT, rel))) return `${SITE}/${rel}`;
-  console.warn(`warn: issues/${issue.file}: no preview image — using the generic one`);
+  console.warn(`warn: ${page}: no preview image — using the generic one`);
 }
 
 function articleLd({ url, headline, description, iso, section, image = OG_IMAGE }) {
@@ -152,13 +152,16 @@ function articlePage({ issue, piece }, related) {
   const topic = topicByKey[piece.topic];
   const url = `${SITE}/articles/${piece.id}.html`;
   const description = truncate(piece.summary, 155);
+  const image = ownImage(`articles/${piece.id}.html`, `articles/${piece.id}.png`);
   const head = headBlock({
     url,
     title: piece.title,
     description,
     type: 'article',
+    image,
+    imageAlt: image && piece.title,
     ld: [
-      articleLd({ url, headline: piece.title, description, iso: issue.iso, section: topic.label }),
+      articleLd({ url, headline: piece.title, description, iso: issue.iso, section: topic.label, image }),
       breadcrumbs([
         ['Insights', SITE + '/'],
         [topic.label, `${SITE}/topics/${topic.key}.html`],
@@ -322,7 +325,7 @@ function main() {
   // Issue pages: head block plus the list of standalone articles.
   for (const { issue, pieces } of issues) {
     const rel = `issues/${issue.file}`;
-    const image = issueImage(issue);
+    const image = ownImage(rel, issue.file.replace(/\.html$/, '.png'));
     injectHead(rel, (page) => ({
       type: 'article',
       image,

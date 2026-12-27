@@ -78,6 +78,13 @@
           themes:  future-of-work  org-design  tools-hacks  agents  ai-economics  financial-services
         The tag pages (tags/*.html), the side rail counts and the issue's tag chips are rebuilt
         from these on every deploy. The list lives in scripts/issues.js (TAGS).
+
+        SOCIAL IMAGE: npm run build draws one for every piece that gets its own article page. The title
+        up to its first colon, dash or full stop becomes the big line, the rest the small line, and a
+        leading number ("70% of...") is shown huge. So write titles as "Short hook: supporting line".
+          - Aim for a hook of 3 to 7 words that says what changed or what is at stake.
+          - Lead with a number when the piece has a strong one, and only if the piece backs it up.
+        If the title does not split well, add data-share-hook="..." data-share-sub="..." to the piece.
       -->
 
       <!-- Link Item 1 -->
