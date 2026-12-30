@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Special Issue #006: Small Gobbles Big</title>
+      <link>https://purplepai.com/insights/issues/2026-12-30.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-30.html</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+      <description>AI is about to make small companies beat large ones more often, and much faster, than at any time in business history. Everyone can rent the same models. The advantage goes to the company whose people all want the same thing.</description>
+    </item>
     <item>
       <title>Special Issue #005: When David Became Goliath: The Time Is for Another David</title>
       <link>https://purplepai.com/insights/issues/2026-12-24.html</link>

@@ -17,6 +17,7 @@ To publish a new issue:
    - Add curated links with source badges and category tags
    - Give every piece (each story, Org briefing, tool callout) a topic tag: `id="short-slug" data-topic="TOPIC"` (see below)
    - Give every piece its role and theme tags: `data-tags="cfo ai-economics"` (see Browse by Role and Theme)
+   - Optional: `data-share-image="images/my-hero.png"` on a piece uses that 1200x630 PNG as its social preview instead of the text card
    - Update previous/next navigation links
 
 3. **Update `index.html`**

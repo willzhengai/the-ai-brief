@@ -8,6 +8,9 @@
 // ("70% of...") becomes the picture. When a title does not split well, set data-share-hook="..."
 // and data-share-sub="..." on the piece.
 //
+// For a designed picture instead of the text card, set data-share-image="images/<file>.png"
+// (1200x630, path from the repo root) on the piece. An issue with a single piece uses it too.
+//
 // Rendering uses the Chrome already installed on this machine (set CHROME_PATH if it lives
 // elsewhere). Vercel has no Chrome, so there this script does nothing and the committed PNGs are
 // used: run `npm run build` locally and commit images/og/ with each new issue.
@@ -176,13 +179,24 @@ async function main() {
   for (const file of issueFiles()) {
     const { issue, pieces } = parseIssue(file);
     const cards = [{ png: file.replace(/\.html$/, '.png'), html: cardHtml({ number: issue.number, date: issue.date, title: headline(file, issue) }) }];
-    for (const piece of pieces) if (piece.standalone) cards.push({ png: `articles/${piece.id}.png`, html: articleHtml(piece) });
-    for (const { png, html } of cards) {
+    for (const piece of pieces) if (piece.standalone) cards.push({ png: `articles/${piece.id}.png`, html: articleHtml(piece), image: piece.share.image });
+    if (pieces.length === 1) cards[0].image = pieces[0].share.image;
+    for (const { png, html, image } of cards) {
+      if (image) {
+        const art = fs.readFileSync(path.join(ROOT, image));
+        next[png] = crypto.createHash('sha256').update(art).digest('hex').slice(0, 16);
+        fs.mkdirSync(path.dirname(path.join(OUT, png)), { recursive: true });
+        fs.writeFileSync(path.join(OUT, png), art);
+        continue;
+      }
       next[png] = crypto.createHash('sha256').update(html + FIT).digest('hex').slice(0, 16);
       if (force || old[png] !== next[png] || !fs.existsSync(path.join(OUT, png))) todo.push({ png, html });
     }
   }
-  if (!todo.length) return console.log(`images/og/ — ${Object.keys(next).length} up to date`);
+  if (!todo.length) {
+    if (JSON.stringify(old) !== JSON.stringify(next)) fs.writeFileSync(MANIFEST, JSON.stringify(next, null, 2) + '\n');
+    return console.log(`images/og/ — ${Object.keys(next).length} up to date`);
+  }
   if (!CHROME || typeof WebSocket === 'undefined') {
     return console.warn(`warn: images/og/: ${todo.length} to draw (${todo.map((t) => t.png).join(', ')}) but Chrome or Node 22+ is missing — run npm run build locally and commit them`);
   }
