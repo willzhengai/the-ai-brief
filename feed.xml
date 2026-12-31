@@ -5,9 +5,16 @@
     <link>https://purplepai.com/insights/</link>
     <description>A curated weekly digest on AI and organizational design — where invention meets innovation meets real impact.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://purplepai.com/insights/feed.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Special Issue #007: Small Gobbles Big: The Long Lake Case Study</title>
+      <link>https://purplepai.com/insights/issues/2026-12-31.html</link>
+      <guid>https://purplepai.com/insights/issues/2026-12-31.html</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all. A case study of Long Lake, the three-year-old company that bought Amex GBT for $6.3 billion.</description>
+    </item>
     <item>
       <title>Special Issue #006: Small Gobbles Big</title>
       <link>https://purplepai.com/insights/issues/2026-12-30.html</link>
