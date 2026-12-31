@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Special Issue #007: Small Gobbles Big: The Long Lake Case Study</title>
+  <meta name="description" content="Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all. A case study of Long Lake, the three-year-old company that bought Amex GBT for $6.3 billion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .essay-section {
+      margin: 2.5rem 0;
+      padding-bottom: 2.5rem;
+      border-bottom: 2px solid var(--color-border);
+    }
+    .essay-section:last-of-type { border-bottom: none; }
+    .essay-section h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+    }
+    .essay-section p {
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .essay-section p:last-child { margin-bottom: 0; }
+    .essay-section strong { color: var(--color-text); }
+    .essay-section em.pull-quote {
+      display: block;
+      font-family: var(--font-serif, Georgia, serif);
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--color-accent-org);
+      text-align: center;
+      margin: 2rem auto;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      max-width: 600px;
+      font-style: italic;
+    }
+    .bottom-line {
+      background: var(--color-bg-alt);
+      border-left: 3px solid var(--color-accent-org);
+      border-radius: 0 8px 8px 0;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .bottom-line h2 {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-accent-org);
+      margin-bottom: 1rem;
+    }
+    .stage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .stage-table th {
+      background: var(--color-bg-alt);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted);
+      border-bottom: 2px solid var(--color-border);
+    }
+    .stage-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .stage-table tr:last-child td { border-bottom: none; }
+    .stage-table td:first-child {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--color-accent-org);
+    }
+    .disclaimer-block {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin: 1.5rem 0;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+    .disclaimer-block strong { font-style: normal; }
+    .table-scroll { overflow-x: auto; }
+    @media (max-width: 600px) { .league-table { font-size: 0.82rem; } .league-table th, .league-table td { padding: 0.6rem 0.4rem; } .league-table td:first-child { white-space: normal; width: 22%; } }
+    .essay-list { margin: 0 0 1rem 1.25rem; }
+    .essay-list li { margin-bottom: 0.75rem; line-height: 1.8; }
+    .essay-sources { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted); }
+    .essay-sources ol { margin-left: 1.5rem; }
+    .essay-sources li { margin-bottom: 0.3rem; line-height: 1.5; }
+    .essay-section .essay-fig { margin: 1.75rem 0; }
+    .essay-fig svg, .essay-fig img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .essay-fig figcaption { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-muted); }
+    .photo-tall { max-width: 420px; }
+    .essay-section .photo-tall { margin-left: auto; margin-right: auto; }
+    .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .photo-pair img { height: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 1px solid var(--color-border); }
+    .photo-pair img:first-child { object-fit: cover; }
+    .video-embed { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+    .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .slide-link { display: block; }
+    .essay-fig .slide-img { border: 1px solid var(--color-border); border-radius: 10px; }
+    .stat-row.three { grid-template-columns: repeat(3, 1fr); }
+    .hero-fig { margin-top: 0 !important; }
+    .photo-pair.even img, .photo-pair.even img:first-child { object-fit: cover; aspect-ratio: 49 / 30; border: 0; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat { background: var(--color-bg-alt); border-radius: 12px; padding: 1.1rem 0.9rem; }
+    .stat b { display: block; font-size: 1.7rem; line-height: 1.1; color: var(--color-accent-org); margin-bottom: 0.4rem; }
+    .stat span { font-size: 0.88rem; line-height: 1.4; display: block; }
+    .stat.gold { background: #fff3d6; }
+    .stat.gold b { color: #a86508; }
+    .deals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.5rem 0; }
+    .deal { border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; }
+    .deal:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .deal img { display: block; width: 100%; height: auto; }
+    .deal:last-child:nth-child(odd) img { aspect-ratio: 5 / 2; object-fit: cover; }
+    .deal-body { padding: 0.9rem 1rem 1rem; }
+    .essay-section .deal-body p { margin-bottom: 0.5rem; line-height: 1.6; font-size: 0.95rem; }
+    .essay-section .deal-body .deal-chip { display: inline-block; background: #fff3d6; color: #8a5206; font-size: 0.78rem; font-weight: 700; border-radius: 99px; padding: 0.1rem 0.7rem; }
+    .essay-section .deal-body .deal-credit, .essay-section .table-note { font-size: 0.82rem; color: var(--color-text-muted); }
+    .essay-section .deal-body .deal-credit { margin-bottom: 0; }
+    .listen { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-left: 4px solid var(--color-accent-org); border-radius: 10px; padding: 1rem 1.25rem; margin: 1.25rem 0 0; scroll-margin-top: 5rem; }
+    .essay-section .listen .listen-title { font-weight: 700; margin: 0 0 0.6rem; line-height: 1.5; }
+    .listen audio { width: 100%; display: block; }
+    .essay-section .listen .table-note { margin: 0.5rem 0 0; }
+    .tldr-block { background: var(--color-bg-alt); border-left: 4px solid var(--color-accent-org); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .essay-section .tldr-block p { font-size: 0.98rem; line-height: 1.65; margin-bottom: 0.7rem; }
+    .essay-section .tldr-block p:last-child { margin-bottom: 0; }
+    .tldr-block .tldr-label { color: var(--color-accent-org); font-weight: 700; }
+    @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr 1fr; } .deals { grid-template-columns: 1fr; } .deal:last-child:nth-child(odd) img { aspect-ratio: 3 / 2; } }
+    @media (max-width: 640px) { .stat-row.three { grid-template-columns: 1fr; } }
+  </style>
+  <!-- seo:start -->
+  <link rel="canonical" href="https://purplepai.com/insights/issues/2026-12-31.html">
+  <meta property="og:site_name" content="AI &amp; Org, Curated">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://purplepai.com/insights/issues/2026-12-31.html">
+  <meta property="og:title" content="Special Issue #007: Small Gobbles Big: The Long Lake Case Study">
+  <meta property="og:description" content="Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all. A case study of Long Lake, the three-year-old company that bought Amex GBT for $6.3 billion.">
+  <meta property="og:image" content="https://purplepai.com/insights/images/og/2026-12-31.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Special Issue #007: Small Gobbles Big: The Long Lake Case Study">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Will Zheng">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Special Issue #007: Small Gobbles Big: The Long Lake Case Study","description":"Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all. A case study of Long Lake, the three-year-old company that bought Amex GBT for $6.3 billion.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","@id":"https://purplepai.com/about/#will-zheng","name":"Will Zheng","url":"https://purplepai.com/about/","sameAs":["https://www.linkedin.com/in/weihuazheng/"]},"publisher":{"@type":"Organization","@id":"https://purplepai.com/#organization","name":"PurplePAI","url":"https://purplepai.com/","logo":{"@type":"ImageObject","url":"https://purplepai.com/apple-touch-icon.png"}},"image":"https://purplepai.com/insights/images/og/2026-12-31.png","mainEntityOfPage":"https://purplepai.com/insights/issues/2026-12-31.html","isPartOf":{"@type":"Blog","@id":"https://purplepai.com/insights/#blog","name":"AI & Org, Curated","url":"https://purplepai.com/insights/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Insights","item":"https://purplepai.com/insights/"},{"@type":"ListItem","position":2,"name":"Special Issue #007","item":"https://purplepai.com/insights/issues/2026-12-31.html"}]}</script>
+  <!-- seo:end -->
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <svg viewBox="0 0 1320 1320" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#4E2A84" fill-rule="evenodd" d="M1319.0,660.0 A659.5,659.5 0 1 1 0.0,660.0 A659.5,659.5 0 1 1 1319.0,660.0 Z M1137.2,404.9 A541.5,541.5 0 1 1 791.9,134.9 L659.5,660 Z"></path>
+        </svg>
+        AI &amp; Org, Curated
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <nav class="site-nav">
+        <a href="/">&larr; PurplePAI</a>
+        <a href="../index.html">Issues</a>
+        <a href="../about.html">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="issue-header">
+      <div class="issue-meta">
+        <span class="issue-number">Special Issue #007</span>
+        <span>December 31, 2026</span>
+      </div>
+      <h1>Small Gobbles Big: The Long Lake Case Study</h1>
+    <!-- seo:share:start -->
+    <div class="share-bar" role="group" aria-label="Share" data-share-url="https://purplepai.com/insights/issues/2026-12-31.html" data-share-title="Special Issue #007: Small Gobbles Big: The Long Lake Case Study" data-share-type="issue" data-share-id="special-issue-007">
+      <span class="share-label">Share</span>
+      <a class="share-btn" data-share-method="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+      <a class="share-btn" data-share-method="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button&amp;text=Special%20Issue%20%23007%3A%20Small%20Gobbles%20Big%3A%20The%20Long%20Lake%20Case%20Study" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+      <a class="share-btn" data-share-method="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Share on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+      <a class="share-btn" data-share-method="email" href="mailto:?subject=Special%20Issue%20%23007%3A%20Small%20Gobbles%20Big%3A%20The%20Long%20Lake%20Case%20Study&amp;body=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dshare_email%26utm_medium%3Demail%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" aria-label="Share by email" title="Share by email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 2 9 6 9-6"/></svg></a>
+      <button type="button" class="share-btn" data-share-copy hidden aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      <button type="button" class="share-btn" data-share-native hidden aria-label="More ways to share" title="More ways to share"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></button>
+      <span class="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <!-- seo:share:end -->
+    </div>
+
+    <section id="long-lake-case-study" data-topic="change-management" data-tags="ceo cfo cto org-design ai-economics" data-title="Small Gobbles Big: The Long Lake Case Study" data-summary="Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all. A case study of Long Lake, the three-year-old company that bought Amex GBT for $6.3 billion." data-share-image="images/special007-share.png" class="editorial">
+      <p><em>Embracing the muddy, complicated waters of the real world might be the most powerful AI play of all.</em></p>
+    </section>
+
+    <section class="essay-section">
+      <figure class="essay-fig hero-fig">
+        <img src="../images/special007-hero.webp" alt="A small gold fish dives into brown mud full of pipes, filing cabinets and papers while a big gray fish watches from the clear water above" width="2400" height="1260">
+        <figcaption>The big fish stays in the clear water. The meal is in the mud. Illustration: AI &amp; Org, Curated.</figcaption>
+      </figure>
+      <div class="listen" id="listen">
+        <p class="listen-title">Prefer to listen? Why Long Lake Buys Legacy Companies (26:10)</p>
+        <audio controls preload="metadata" src="../audio/special007-long-lake.m4a">Your browser cannot play this audio. Use the download link below.</audio>
+        <p class="table-note"><a href="../audio/special007-long-lake.m4a" download>Download for offline listening</a> (19 MB). AI-generated audio overview. Where a number differs from the article, go with the article.</p>
+      </div>
+      <div class="tldr-block" id="tldr">
+        <p class="tldr-label">TL;DR</p>
+        <p><strong>Others ran from the mud.</strong> Of 64 potential buyers for Amex GBT, 46 declined at the door. Long Lake paid $6.3 billion.</p>
+        <p><strong>AI has three layers.</strong> The model is rented. The guardrails are built once. The data plumbing has to be done company by company.</p>
+        <p><strong>The last 20% decides.</strong> It is the smallest share of the work and the part a competitor can&rsquo;t download.</p>
+        <p><strong>The proof is still thin.</strong> The productivity numbers are Long Lake&rsquo;s own, and Amex GBT is by far its biggest test.</p>
+      </div>
+      <p>Yesterday I argued that <a href="2026-12-30.html">small gobbles big</a>. Here is the company that did it. In September, Long Lake closed its purchase of American Express Global Business Travel (Amex GBT), its 40th acquisition. Its companies now employ nearly 30,000 people <a href="https://llmh.com/blog/next-century-of-great-companies" target="_blank" rel="noopener">[2]</a>. Long Lake itself has about 56 <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-scale.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-scale.webp" alt="Four figures for Long Lake: three years old, a $6.3 billion take-private of Amex GBT, 40 acquisitions, and $4 billion in expected revenue" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Three years, four numbers. The $4 billion is next year&rsquo;s expected revenue <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>; Amex GBT alone brings about $2.7 billion <a href="https://skift.com/2026/05/31/how-ai-became-the-reason-not-to-buy-the-worlds-largest-corporate-travel-company/" target="_blank" rel="noopener">[3]</a>. Tap any slide to enlarge.</figcaption>
+      </figure>
+      <h2 style="margin-top: 2rem;">Most buyers saw the mud and left</h2>
+      <p>Amex GBT&rsquo;s bankers contacted 64 potential buyers. Forty-six declined without even signing a confidentiality agreement, and most of them cited AI disruption <a href="https://skift.com/2026/05/31/how-ai-became-the-reason-not-to-buy-the-worlds-largest-corporate-travel-company/" target="_blank" rel="noopener">[3]</a>.</p>
+      <figure class="essay-fig">
+        <svg viewBox="0 0 720 340" role="img" aria-label="Of 64 potential buyers contacted for Amex GBT, 46 declined without signing a confidentiality agreement and 18 did not." font-family="Inter,Arial,sans-serif"><rect width="720" height="340" rx="12" fill="#f8f9fa"/><text x="28" y="48" font-size="27" font-weight="700" fill="#1a1a2e">Who wanted Amex GBT?</text><text x="28" y="80" font-size="22" font-weight="500" fill="#6b7280">Each fish is one of the 64 potential buyers contacted</text><path transform="translate(50.0 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(91.3 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(132.6 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(173.9 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(215.2 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(256.5 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(297.8 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(339.1 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(380.4 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(421.7 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(463.0 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(504.3 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(545.6 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(586.9 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(628.2 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(669.5 132) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(50.0 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(91.3 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(132.6 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(173.9 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(215.2 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(256.5 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(297.8 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(339.1 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(380.4 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(421.7 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(463.0 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(504.3 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(545.6 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(586.9 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(628.2 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(669.5 176) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(50.0 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(91.3 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(132.6 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(173.9 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(215.2 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(256.5 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(297.8 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(339.1 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(380.4 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(421.7 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(463.0 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(504.3 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(545.6 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(586.9 220) scale(-1.3 1.3)" fill="#a5a0b5" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(628.2 220) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(669.5 220) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(50.0 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(91.3 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(132.6 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(173.9 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(215.2 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(256.5 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(297.8 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(339.1 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(380.4 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(421.7 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(463.0 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(504.3 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(545.6 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(586.9 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(628.2 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><path transform="translate(669.5 264) scale(1.3 1.3)" fill="#4E2A84" d="M10 0C6-6-3-6-8 0L-14-5V5L-8 0C-3 6 6 6 10 0Z"/><text x="28" y="315" font-size="24" font-weight="700" fill="#6d6880">46 swam away</text><text x="692" y="315" font-size="24" font-weight="700" fill="#4E2A84" text-anchor="end">18 took a closer look</text></svg>
+        <figcaption>Source: Skift&rsquo;s report on the sale process <a href="https://skift.com/2026/05/31/how-ai-became-the-reason-not-to-buy-the-worlds-largest-corporate-travel-company/" target="_blank" rel="noopener">[3]</a>.</figcaption>
+      </figure>
+      <p>Long Lake looked at the same company and the same AI, and saw the opposite trade. A 111-year-old business full of old systems and loyal customers is a bad place to be disrupted and a very good place to do the disrupting.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-diffusion-barrier.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-diffusion-barrier.webp" alt="Frontier AI on the left, the messy real economy on the right, and a cracked wall between them labeled the diffusion barrier" width="1344" height="756" loading="lazy"></a>
+        <figcaption>The models work. Getting them through the wall is the job.</figcaption>
+      </figure>
+      <h2 style="margin-top: 2rem;">The three layers of AI</h2>
+      <p>Most AI talk is about the top layer. The money is made at the bottom.</p>
+      <figure class="essay-fig" id="three-layers">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1010" role="img" aria-label="The three layers of AI. Layer 1, the model, is rented and the same for everyone. Layer 2, the guardrails, covers evals, routing and the harness, and is built once. Together they are about 80 percent and shared by every company. Layer 3, the data plumbing, is the last 20 percent, connects messy systems one company at a time, and decides whether the AI works." font-family="Inter,Arial,sans-serif"><defs><linearGradient id="ll-w" x2="0" y2="1"><stop stop-color="#efe9fb"/><stop offset="1" stop-color="#cdbdf0"/></linearGradient><linearGradient id="ll-m" x2="0" y2="1"><stop stop-color="#7a5230"/><stop offset=".4" stop-color="#553519"/><stop offset="1" stop-color="#26150a"/></linearGradient><clipPath id="ll-c"><rect width="720" height="1010" rx="14"/></clipPath></defs><g clip-path="url(#ll-c)"><rect width="720" height="1010" fill="#fbfaff"/><text x="28" y="50" font-size="31" font-weight="800" fill="#1a1a2e" text-anchor="start">The three layers of AI</text><text x="28" y="82" font-size="22" font-weight="500" fill="#5b5670" text-anchor="start">The hard part is at the bottom, in the mud</text><rect y="104" width="720" height="206" fill="#efe9fb"/><circle cx="56" cy="150" r="26" fill="#4E2A84"/><text x="56" y="160" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">1</text><text x="98" y="152" font-size="33" font-weight="800" fill="#371a6e" text-anchor="start">The model</text><text x="98" y="184" font-size="22" font-weight="500" fill="#4c4365" text-anchor="start">Everyone rents the same intelligence.</text><rect x="28" y="216" width="152" height="62" rx="31" fill="#fff" stroke="#4E2A84" stroke-width="3"/><text x="104" y="255" font-size="23" font-weight="600" fill="#371a6e" text-anchor="middle">OpenAI</text><rect x="194" y="216" width="152" height="62" rx="31" fill="#fff" stroke="#4E2A84" stroke-width="3"/><text x="270" y="255" font-size="23" font-weight="600" fill="#371a6e" text-anchor="middle">Anthropic</text><rect x="360" y="216" width="152" height="62" rx="31" fill="#fff" stroke="#4E2A84" stroke-width="3"/><text x="436" y="255" font-size="23" font-weight="600" fill="#371a6e" text-anchor="middle">Google</text><rect y="310" width="720" height="280" fill="#cdbdf0"/><circle cx="56" cy="356" r="26" fill="#4E2A84"/><text x="56" y="366" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">2</text><text x="98" y="358" font-size="33" font-weight="800" fill="#371a6e" text-anchor="start">The guardrails</text><text x="98" y="390" font-size="22" font-weight="500" fill="#3d3457" text-anchor="start">What makes the intelligence safe to use.</text><rect x="28" y="414" width="152" height="112" rx="12" fill="#4E2A84" stroke="none" stroke-width="3"/><text x="104.0" y="452" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">Evals</text><text x="104.0" y="482" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">Is the</text><text x="104.0" y="507" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">answer right?</text><rect x="194" y="414" width="152" height="112" rx="12" fill="#4E2A84" stroke="none" stroke-width="3"/><text x="270.0" y="452" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">Routing</text><text x="270.0" y="482" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">Which model</text><text x="270.0" y="507" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">gets the job?</text><rect x="360" y="414" width="152" height="112" rx="12" fill="#4E2A84" stroke="none" stroke-width="3"/><text x="436.0" y="452" font-size="25" font-weight="700" fill="#fff" text-anchor="middle">Harness</text><text x="436.0" y="482" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">What may it</text><text x="436.0" y="507" font-size="20" font-weight="500" fill="#e6dcff" text-anchor="middle">touch and do?</text><path d="M536 122H552V528H536" fill="none" stroke="#4E2A84" stroke-width="4"/><text x="636" y="296" font-size="58" font-weight="800" fill="#4E2A84" text-anchor="middle">80%</text><text x="636" y="330" font-size="21" font-weight="600" fill="#371a6e" text-anchor="middle">shared:</text><text x="636" y="357" font-size="21" font-weight="600" fill="#371a6e" text-anchor="middle">build once,</text><text x="636" y="384" font-size="21" font-weight="600" fill="#371a6e" text-anchor="middle">reuse</text><path d="M0 562Q60 536 120 556T240 556T360 556T480 556T600 556T720 556V1010H0Z" fill="url(#ll-m)"/><circle cx="171" cy="818" r="2.4" fill="#c49a68" opacity=".35"/><circle cx="435" cy="850" r="1.7" fill="#c49a68" opacity=".35"/><circle cx="9" cy="935" r="2.1" fill="#c49a68" opacity=".35"/><circle cx="169" cy="998" r="2.7" fill="#c49a68" opacity=".35"/><circle cx="602" cy="791" r="3.1" fill="#c49a68" opacity=".35"/><circle cx="108" cy="854" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="377" cy="897" r="3.2" fill="#c49a68" opacity=".35"/><circle cx="46" cy="903" r="3.0" fill="#c49a68" opacity=".35"/><circle cx="217" cy="612" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="340" cy="888" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="514" cy="968" r="2.5" fill="#c49a68" opacity=".35"/><circle cx="577" cy="778" r="3.8" fill="#c49a68" opacity=".35"/><circle cx="633" cy="639" r="1.8" fill="#c49a68" opacity=".35"/><circle cx="156" cy="986" r="2.6" fill="#c49a68" opacity=".35"/><circle cx="451" cy="720" r="2.8" fill="#c49a68" opacity=".35"/><circle cx="278" cy="740" r="3.0" fill="#c49a68" opacity=".35"/><circle cx="421" cy="962" r="3.2" fill="#c49a68" opacity=".35"/><circle cx="669" cy="943" r="4.0" fill="#c49a68" opacity=".35"/><circle cx="483" cy="665" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="695" cy="962" r="2.9" fill="#c49a68" opacity=".35"/><circle cx="514" cy="684" r="3.6" fill="#c49a68" opacity=".35"/><circle cx="413" cy="714" r="1.7" fill="#c49a68" opacity=".35"/><circle cx="615" cy="996" r="1.7" fill="#c49a68" opacity=".35"/><circle cx="576" cy="764" r="1.9" fill="#c49a68" opacity=".35"/><circle cx="212" cy="908" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="32" cy="846" r="1.6" fill="#c49a68" opacity=".35"/><circle cx="517" cy="732" r="3.7" fill="#c49a68" opacity=".35"/><circle cx="706" cy="802" r="4.0" fill="#c49a68" opacity=".35"/><circle cx="223" cy="631" r="3.0" fill="#c49a68" opacity=".35"/><circle cx="23" cy="679" r="2.5" fill="#c49a68" opacity=".35"/><circle cx="440" cy="662" r="1.6" fill="#c49a68" opacity=".35"/><circle cx="625" cy="726" r="3.9" fill="#c49a68" opacity=".35"/><circle cx="646" cy="751" r="2.7" fill="#c49a68" opacity=".35"/><circle cx="374" cy="858" r="3.0" fill="#c49a68" opacity=".35"/><circle cx="403" cy="848" r="3.9" fill="#c49a68" opacity=".35"/><circle cx="365" cy="772" r="3.3" fill="#c49a68" opacity=".35"/><circle cx="171" cy="720" r="3.9" fill="#c49a68" opacity=".35"/><circle cx="375" cy="819" r="1.5" fill="#c49a68" opacity=".35"/><circle cx="299" cy="832" r="1.6" fill="#c49a68" opacity=".35"/><circle cx="443" cy="853" r="1.7" fill="#c49a68" opacity=".35"/><circle cx="452" cy="787" r="3.2" fill="#c49a68" opacity=".35"/><circle cx="254" cy="883" r="3.3" fill="#c49a68" opacity=".35"/><circle cx="16" cy="624" r="3.2" fill="#c49a68" opacity=".35"/><circle cx="694" cy="700" r="2.6" fill="#c49a68" opacity=".35"/><circle cx="427" cy="728" r="2.4" fill="#c49a68" opacity=".35"/><circle cx="225" cy="748" r="3.0" fill="#c49a68" opacity=".35"/><circle cx="216" cy="751" r="3.4" fill="#c49a68" opacity=".35"/><circle cx="19" cy="828" r="3.3" fill="#c49a68" opacity=".35"/><circle cx="223" cy="689" r="3.5" fill="#c49a68" opacity=".35"/><circle cx="172" cy="675" r="2.6" fill="#c49a68" opacity=".35"/><circle cx="503" cy="641" r="2.3" fill="#c49a68" opacity=".35"/><circle cx="240" cy="933" r="2.6" fill="#c49a68" opacity=".35"/><circle cx="616" cy="668" r="2.3" fill="#c49a68" opacity=".35"/><circle cx="468" cy="954" r="2.6" fill="#c49a68" opacity=".35"/><circle cx="162" cy="648" r="2.8" fill="#c49a68" opacity=".35"/><circle cx="137" cy="923" r="3.6" fill="#c49a68" opacity=".35"/><circle cx="132" cy="711" r="3.5" fill="#c49a68" opacity=".35"/><circle cx="462" cy="923" r="2.4" fill="#c49a68" opacity=".35"/><circle cx="93" cy="717" r="3.5" fill="#c49a68" opacity=".35"/><circle cx="195" cy="739" r="2.5" fill="#c49a68" opacity=".35"/><circle cx="56" cy="616" r="26" fill="#ffc548"/><text x="56" y="626" font-size="28" font-weight="800" fill="#26150a" text-anchor="middle">3</text><text x="98" y="618" font-size="33" font-weight="800" fill="#fff" text-anchor="start">The data plumbing</text><text x="98" y="650" font-size="22" font-weight="500" fill="#f0dfc6" text-anchor="start">Where AI meets the real company.</text><path d="M110 730V770H270V730" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M110 730V770H270V730" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M110 730V770H270V730" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><path d="M270 770H430V730" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M270 770H430V730" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M270 770H430V730" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><path d="M110 890V830H270V890" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M110 890V830H270V890" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M110 890V830H270V890" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><path d="M430 890V830H270" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M430 890V830H270" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M430 890V830H270" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><path d="M190 770V830" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M190 770V830" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M190 770V830" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><path d="M350 770V830" fill="none" stroke="#2c1a0e" stroke-width="24" stroke-linejoin="round"/><path d="M350 770V830" fill="none" stroke="#8a6a4a" stroke-width="16" stroke-linejoin="round"/><path d="M350 770V830" fill="none" stroke="#b08e69" stroke-width="4.0" stroke-linejoin="round" transform="translate(0 -3.2)"/><rect x="28" y="676" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="104.0" y="714" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">CRM</text><text x="104.0" y="744" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">half filled in</text><rect x="194" y="676" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="270.0" y="714" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">ERP</text><text x="270.0" y="744" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">20 years old</text><rect x="360" y="676" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="436.0" y="714" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">Inboxes</text><text x="436.0" y="744" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">one each</text><rect x="28" y="846" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="104.0" y="884" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">PDFs</text><text x="104.0" y="914" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">scanned</text><rect x="194" y="846" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="270.0" y="884" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">Sheets</text><text x="270.0" y="914" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">v7_final</text><rect x="360" y="846" width="152" height="84" rx="12" fill="#e9dcc3" stroke="#2c1a0e" stroke-width="3"/><text x="436.0" y="884" font-size="25" font-weight="700" fill="#26150a" text-anchor="middle">Know-how</text><text x="436.0" y="914" font-size="20" font-weight="500" fill="#5a4129" text-anchor="middle">in their heads</text><path d="M536 676H552V930H536" fill="none" stroke="#ffc548" stroke-width="4"/><text x="636" y="776" font-size="58" font-weight="800" fill="#ffc548" text-anchor="middle">20%</text><text x="636" y="810" font-size="21" font-weight="600" fill="#fff" text-anchor="middle">one company</text><text x="636" y="837" font-size="21" font-weight="600" fill="#fff" text-anchor="middle">at a time</text><text x="360" y="980" font-size="25" font-weight="700" fill="#ffc548" text-anchor="middle">The smallest share decides whether the rest works.</text></g></svg>
+        <figcaption>The 80/20 split follows Long Lake CEO Alex Taubman, who says 70% to 80% of its infrastructure is shared across industries <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>. Sorting it into three layers is my reading. Illustration: AI &amp; Org, Curated.</figcaption>
+      </figure>
+      <ul class="essay-list">
+        <li><strong>The model</strong> is rented. Your competitor can rent the same one this afternoon.</li>
+        <li><strong>The guardrails</strong> are evals, routing and the harness around the model. They take real engineering, but you build them once and reuse them.</li>
+        <li><strong>The data plumbing</strong> connects all of it to the CRM nobody fills in, the 20-year-old ERP, and what your best people carry in their heads. It has to be done again in every company.</li>
+      </ul>
+      <p>Taubman describes that last 20% to 30% as mapping workflows, integrating data sources and embedding the platform into the business. He calls it a very hard technical challenge <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>. He is not alone. In a 2026 survey of 4,625 IT leaders, 66% named data infrastructure and quality as an obstacle to agentic AI <a href="https://www.helpnetsecurity.com/2026/06/18/report-agentic-ai-in-production/" target="_blank" rel="noopener">[5]</a>. (The sponsor, Confluent, sells data infrastructure.)</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-nexus-layers.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-nexus-layers.webp" alt="Three stacked floors: AI models on top, the Nexus engine in the middle, and messy legacy systems on the ground floor" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Long Lake&rsquo;s own version of the stack. Its platform, Nexus, sits between the models and the mess.</figcaption>
+      </figure>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-shared-infrastructure.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-shared-infrastructure.webp" alt="A Nexus hub piped to five industries: HOA management, HR services, specialty tax, infrastructure services and travel" width="1344" height="756" loading="lazy"></a>
+        <figcaption>What the shared 80% buys. A tool that drafts replies for homeowner association managers carries over to travel, where 55% of inquiries to agents arrive by email <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>.</figcaption>
+      </figure>
+      <h2 style="margin-top: 2rem;">Own the mud</h2>
+      <p>A software vendor gets paid when you sign. Whether your people use it is your problem. Long Lake buys the whole company, so a tool nobody uses is its own loss.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-owner-vs-vendor.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-owner-vs-vendor.webp" alt="Table comparing a traditional SaaS vendor with Long Lake as owner-operator on incentive, implementation and economics" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Same technology, different incentive. Read &ldquo;eliminating adoption friction&rdquo; as the goal, not the record.</figcaption>
+      </figure>
+      <p>This is the alignment argument from yesterday in its purest form. The engineer, the operator and the owner all want the same thing, because they share one P&amp;L.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-execution-triad.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-execution-triad.webp" alt="Three interlocking gears: M&amp;A, technology and change management" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Plenty of firms have one gear. Few have two. Take out change management and the other two spin free.</figcaption>
+      </figure>
+      <h2 style="margin-top: 2rem;">Send the engineers into the field</h2>
+      <p>You can&rsquo;t fix plumbing from headquarters. Taubman says about 70% of his engineers are probably sitting with a frontline team member today, across 15 or 20 states <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>. Varun Shenoy, who works on AI at Long Lake, says a Zoom call or a support ticket can&rsquo;t replace the visit <a href="https://ai.engineer/talks/B0fjR3yaZFU-do-you-diffuse-ai-into-real-world" target="_blank" rel="noopener">[6]</a>.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-threshold-resistance.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-threshold-resistance.webp" alt="Left: a store entrance with steps and one without. Right: a loop of observe, apply and iterate" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Taubman&rsquo;s grandfather, a shopping center pioneer, wanted nothing in the way at the door. On the podcast, host David Senra says even half a step up cuts the people coming in by 20% <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>. AI tools have a step at the door too.</figcaption>
+      </figure>
+      <p>Taubman&rsquo;s test is one I would borrow: if you have to force people to use it, the platform isn&rsquo;t good enough.</p>
+      <h2 style="margin-top: 2rem;">Grow the work, keep the people</h2>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-ai-abundance.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-ai-abundance.webp" alt="Two plans side by side: traditional private equity cuts costs, Long Lake aims to make each person 50% more productive and take on more clients" width="1344" height="756" loading="lazy"></a>
+        <figcaption>The pitch, in Long Lake&rsquo;s favor. The 50% is the ambition.</figcaption>
+      </figure>
+      <figure class="essay-fig">
+        <div class="stat-row three">
+          <div class="stat"><b>25&ndash;30%</b><span>more employee capacity, reported</span></div>
+          <div class="stat gold"><b>&lt;5% to 20%</b><span>annual revenue growth at some businesses, reported</span></div>
+          <div class="stat"><b>0</b><span>layoffs across the portfolio, by its own account</span></div>
+        </div>
+        <figcaption>All three come from Long Lake, and none is audited. Sources: <a href="https://www.businesstravelnews.com/Most-Influential/2026/Alex-Taubman" target="_blank" rel="noopener">[7]</a>, <a href="https://llmh.com/blog/next-century-of-great-companies" target="_blank" rel="noopener">[2]</a>.</figcaption>
+      </figure>
+      <p>If this holds, it answers the resistance I wrote about yesterday. People sabotage a tool that is coming for their job. They adopt one that takes the dullest 30% of the day off their hands.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-capital-allocation.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-capital-allocation.webp" alt="A compass beside four rules for choosing deals: sourcing, flexibility, dispersion and a filter for mission-critical services" width="1344" height="756" loading="lazy"></a>
+        <figcaption>Patience at the front end: 4,000 to 5,000 deals seen a year, one or two new industries entered <a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">[1]</a>.</figcaption>
+      </figure>
+      <h2 style="margin-top: 2rem;">Where the mud could win</h2>
+      <p>The strongest case against Long Lake is size. Thirty-nine smaller deals taught it to clean up small messes. Amex GBT is a big one: it serves customers in 140 countries <a href="https://llmh.com/blog/next-century-of-great-companies" target="_blank" rel="noopener">[2]</a>, is still absorbing its former rival CWT <a href="https://www.businesstravelnews.com/Most-Influential/2026/Alex-Taubman" target="_blank" rel="noopener">[7]</a>, and now carries a new $1.5 billion term loan <a href="https://www.sec.gov/Archives/edgar/data/1820872/000114036126037931/ef20082602_8k.htm" target="_blank" rel="noopener">[8]</a>. Taubman himself calls it a multi-year transformation <a href="https://www.businesstravelnews.com/Intelligence/Long-Lakes-Transformation-Plan-for-Amex-GBT-Will-Take-Years" target="_blank" rel="noopener">[4]</a>. David has swallowed Goliath, and now he has to avoid becoming him.</p>
+      <figure class="essay-fig">
+        <a class="slide-link" href="../images/special007-trillion-trajectory.webp" target="_blank" rel="noopener"><img class="slide-img" src="../images/special007-trillion-trajectory.webp" alt="A copper arrow rising from today&rsquo;s footprint toward a trillion-dollar holding company, with a second arrow bending down" width="1344" height="756" loading="lazy"></a>
+        <figcaption>The ambition: triple the value of each business every five years. Note the second arrow, which bends down.</figcaption>
+      </figure>
+      <p>I would watch one number: how long the plumbing takes at Amex GBT. If it takes two years, the model works at scale. If it takes five, Long Lake is a good roll-up with good software.</p>
+      <figure class="essay-fig">
+        <div class="video-embed"><iframe src="https://www.youtube.com/embed/w3-nMklTFjY" title="Alexander Taubman of Long Lake on the David Senra podcast" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <figcaption>The full hour with Alexander Taubman, the main source for this case. Video: David Senra. <a href="https://www.youtube.com/watch?v=w3-nMklTFjY" target="_blank" rel="noopener">Watch on YouTube</a>.</figcaption>
+      </figure>
+      <p>You don&rsquo;t need $6.3 billion to use this. Every company has a patch of mud that everyone walks around: the system nobody will touch, the process only one person understands. Your competitors have the same models you do. They don&rsquo;t have your mud. Go in first.</p>
+
+      <div class="essay-sources">
+        <p><strong>Sources</strong></p>
+        <ol>
+          <li><a href="https://www.davidsenra.com/episode/alexander-taubman/transcript" target="_blank" rel="noopener">David Senra, September 30, 2026, Bringing AI to the Real Economy: Alexander Taubman (transcript)</a></li>
+          <li><a href="https://llmh.com/blog/next-century-of-great-companies" target="_blank" rel="noopener">Alex Taubman (Long Lake), September 29, 2026, The Next Century of Great Companies</a></li>
+          <li><a href="https://skift.com/2026/05/31/how-ai-became-the-reason-not-to-buy-the-worlds-largest-corporate-travel-company/" target="_blank" rel="noopener">Skift, May 31, 2026, How AI Became the Reason Not to Buy the World&rsquo;s Largest Corporate Travel Company</a></li>
+          <li><a href="https://www.businesstravelnews.com/Intelligence/Long-Lakes-Transformation-Plan-for-Amex-GBT-Will-Take-Years" target="_blank" rel="noopener">Business Travel News, May 2026, Long Lake&rsquo;s Transformation Plan for Amex GBT Will Take Years</a></li>
+          <li><a href="https://www.helpnetsecurity.com/2026/06/18/report-agentic-ai-in-production/" target="_blank" rel="noopener">Help Net Security, June 18, 2026, Most Agentic AI Projects in Production Have Stalled over Data Problems (Confluent survey)</a></li>
+          <li><a href="https://ai.engineer/talks/B0fjR3yaZFU-do-you-diffuse-ai-into-real-world" target="_blank" rel="noopener">Varun Shenoy (Long Lake), July 1, 2026, How Do You Diffuse AI into the Real World? (AI Engineer)</a></li>
+          <li><a href="https://www.businesstravelnews.com/Most-Influential/2026/Alex-Taubman" target="_blank" rel="noopener">Business Travel News, December 17, 2026, BTN 25 Most Influential: Alex Taubman</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1820872/000114036126037931/ef20082602_8k.htm" target="_blank" rel="noopener">Global Business Travel Group, September 29, 2026, Form 8-K</a></li>
+        </ol>
+        <p>Slides are AI-generated, with three labels corrected against the sources above.</p>
+      </div>
+    </section>
+
+    <!-- seo:share-end:start -->
+    <div class="share-bar share-end" role="group" aria-label="Share this issue" data-share-url="https://purplepai.com/insights/issues/2026-12-31.html" data-share-title="Special Issue #007: Small Gobbles Big: The Long Lake Case Study" data-share-type="issue" data-share-id="special-issue-007">
+      <span class="share-label">Share this issue</span>
+      <a class="share-btn" data-share-method="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+      <a class="share-btn" data-share-method="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button&amp;text=Special%20Issue%20%23007%3A%20Small%20Gobbles%20Big%3A%20The%20Long%20Lake%20Case%20Study" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+      <a class="share-btn" data-share-method="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Share on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+      <a class="share-btn" data-share-method="email" href="mailto:?subject=Special%20Issue%20%23007%3A%20Small%20Gobbles%20Big%3A%20The%20Long%20Lake%20Case%20Study&amp;body=https%3A%2F%2Fpurplepai.com%2Finsights%2Fissues%2F2026-12-31.html%3Futm_source%3Dshare_email%26utm_medium%3Demail%26utm_campaign%3Dspecial-issue-007%26utm_content%3Dshare_button" aria-label="Share by email" title="Share by email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 2 9 6 9-6"/></svg></a>
+      <button type="button" class="share-btn" data-share-copy hidden aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+      <button type="button" class="share-btn" data-share-native hidden aria-label="More ways to share" title="More ways to share"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></button>
+      <span class="share-status" role="status" aria-live="polite"></span>
+    </div>
+    <!-- seo:share-end:end -->
+    <!-- nav:tags:start -->
+    <div class="issue-tags"><p class="rail-label">Tagged</p><div class="card-tags"><a class="tag-chip role" href="../tags/ceo.html">CEO &amp; Board</a><a class="tag-chip role" href="../tags/cfo.html">CFO</a><a class="tag-chip role" href="../tags/cto.html">CTO / CIO</a><a class="tag-chip theme" href="../tags/org-design.html">Org Design</a><a class="tag-chip theme" href="../tags/ai-economics.html">AI Economics</a></div></div>
+    <!-- nav:tags:end -->
+    <!-- seo:toc:start -->
+    <section class="issue-articles">
+      <h2>Standalone articles from this issue</h2>
+      <ul>
+        <li><a href="../articles/long-lake-case-study.html">Small Gobbles Big: The Long Lake Case Study</a></li>
+      </ul>
+      <p>Written by <a href="/about/" rel="author">Will Zheng</a>.</p>
+    </section>
+    <!-- seo:toc:end -->
+
+    <!-- Issue Navigation -->
+    <nav class="issue-nav">
+      <a href="2026-12-30.html">&larr; Previous Issue</a>
+      <a href="2026-12-31.html">Next Issue &rarr;</a>
+    </nav>
+
+
+    <!-- Subscribe -->
+    <section class="subscribe compact" id="subscribe">
+      <h2>Get the newsletter in your inbox</h2>
+      <p>A weekly, curated digest on AI and organizational design.</p>
+      <form class="subscribe-form" data-subscribe novalidate>
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="company" class="subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="subscribe-msg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 AI &amp; Org, Curated. All rights reserved. &middot; <a href="../privacy.html">Privacy</a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
